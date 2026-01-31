@@ -32,7 +32,7 @@ database         # SQL schema and scripts <br>
   
 # Setup Instructions (Early Stage)
 1. Clone the repository:
-```git clone <repository-url>``` <br>
+```git clone <https://github.com/Garciajaime/Crowd-Sourced-Travel-App.git>``` <br> 
 
 2. Navigate to the project directory.
    
