@@ -4,6 +4,7 @@ import LoginPage from "./components/LoginPage";
 import CreateAccountPage from "./components/CreateAccountPage";
 import SearchResultsPage from "./components/SearchResultsPage";
 import AddExperiencePage from "./components/AddExperiencePage";
+import AddTripPage from "./components/AddTripPage";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/create-account" element={<CreateAccountPage />} />
         <Route path="/search-results" element={<SearchResultsPage />} />
         <Route path="/add-experience" element={<AddExperiencePage />} />
+        <Route path="/add-trip" element={<AddTripPage />} />
       </Routes>
     </Router>
   );
