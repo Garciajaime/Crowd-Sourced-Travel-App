@@ -25,4 +25,6 @@ function CreateAccountPage() {
     </div>
   );
 }
+
+export default CreateAccountPage;
   
