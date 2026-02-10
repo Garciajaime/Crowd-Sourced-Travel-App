@@ -1,23 +1,20 @@
 // components/AddTripPage.jsx
 import React from "react";
+import FormInput from "./FormInput";
 
 function AddTripPage() {
   return (
-    <div>
-      <h1>Add New Trip</h1>
+    <div className="form-page">
+      <div className="form-box">
+      <h2 className="form-header">Add New Trip</h2>
+      <form className="form">
+          <FormInput label="Trip Name" />
+          <FormInput label="Start Date" type="date" />
+          <FormInput label="End Date" type="date" />
 
-      <form>
-        <label>Trip Name</label>
-        <input type="text" />
-
-        <label>Start Date</label>
-        <input type="datetime-local" />
-
-        <label>End Date</label>
-        <input type="datetime-local" />
-
-        <button type="submit">Add Trip</button>
+          <button type="submit">Add Trip</button>
       </form>
+    </div>
     </div>
   );
 }

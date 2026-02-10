@@ -5,6 +5,7 @@ import CreateAccountPage from "./components/CreateAccountPage";
 import SearchResultsPage from "./components/SearchResultsPage";
 import AddExperiencePage from "./components/AddExperiencePage";
 import AddTripPage from "./components/AddTripPage";
+import ".//App.css";
 
 function App() {
   return (

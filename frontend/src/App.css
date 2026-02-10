@@ -37,7 +37,7 @@
   }
 }
 
-.create-account-page {
+.form-page {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -46,7 +46,7 @@
   padding: 60px 0; 
 }
 
-.create-account-box {
+.form-box {
   width: 453px;
   padding: 24px;
   background-color: #ffffff;
@@ -57,7 +57,7 @@
   align-items: center;
 }
 
-.create-account-header {
+.form-header {
   width: 314px;
   text-align: center;
   font-weight: 400; 
@@ -66,7 +66,7 @@
   margin-bottom: 24px;
 }
 
-.create-account-form {
+.form {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -74,13 +74,13 @@
   gap: 16px; 
 }
 
-.create-account-form label {
+.form label {
   font-size: 16px;
   color: #000000;
   align-self: flex-start;
 }
 
-.create-account-form input {
+.form input {
   width: 400px;
   height: 40px;
   padding: 8px;
@@ -91,7 +91,7 @@
   font-size: 16px;
 }
 
-.create-account-form button {
+.form button {
   width: 150px;
   height: 40px;
   background-color: rgba(59,130,246,0.8); 
@@ -106,6 +106,6 @@
   transition: background-color 0.2s;
 }
 
-.create-account-form button:hover {
+.form button:hover {
   background-color: rgba(59,130,246,1);
 }
