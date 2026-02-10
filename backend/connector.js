@@ -1,3 +1,6 @@
+// Based on source code from: https://github.com/GoogleCloudPlatform/cloud‑sql‑nodejs‑connector#readme
+// Date: 02/09/2026
+
 import mysql from 'mysql2/promise';
 import {Connector} from '@google-cloud/cloud-sql-connector';
 
