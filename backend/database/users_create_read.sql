@@ -1,11 +1,22 @@
--- MySQL syntax: https://www.w3schools.com/mysql/mysql_sql.asp
-
--- creating a new user account
--- users table does include id = serial, should auto-increment. 
+-- Testable Queries for Users 
+-- create a user
 INSERT INTO Users (first_name, last_name, user_name)
-VALUES (?, ?, ?);
+VALUES ('Mary', 'Brown', 'marybrown1');
 
--- reading - checking if a user already exists in database via the user's username. 
-SELECT * 
-FROM Users
-WHERE user_name = ?; 
+-- reading a single user - checking if a user already exists in database via the user's username. 
+SELECT 
+    first_name, 
+    last_name, 
+    user_name
+FROM 
+    Users
+WHERE 
+    user_name = 'marybrown1'; 
+
+-- reading all users 
+SELECT 
+    first_name, 
+    last_name, 
+    user_name   
+FROM 
+    Users; 
