@@ -5,7 +5,7 @@ function Homepage() {
     <>
       <div className="homepage-container">
         <div className="homepage-left-panel">
-          <a>My Trips</a>
+          <a href="/my-trips">My Trips</a>
           <a href="/add-trip">Add a new trip</a>
           <a href="/add-experience">Add a new experience</a>
           <img
