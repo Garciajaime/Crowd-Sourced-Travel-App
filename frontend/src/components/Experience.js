@@ -10,6 +10,7 @@ function Experience() {
         <h1>Visit the Eiffel Tower</h1>
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg/960px-Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"
+          alt="placeholder image"
           height="300px"
         ></img>
         <ul>
