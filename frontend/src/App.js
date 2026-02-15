@@ -13,7 +13,6 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/home-page" element={<Homepage />} />
         <Route path="/login-page" element={<LoginPage />} />
         <Route path="/create-account" element={<CreateAccountPage />} />
         <Route path="/search-results" element={<SearchResultsPage />} />
