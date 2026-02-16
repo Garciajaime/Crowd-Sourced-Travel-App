@@ -1,21 +1,22 @@
 // components/LoginPage.jsx
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 function LoginPage() {
+  const navigate = useNavigate();
+
   return (
-    <div>
-      <h1>Travel Application</h1>
-
-      <label>Username</label>
-      <input type="text" />
-
-      <label>Password</label>
-      <input type="password" />
-
-      <button>Log In</button>
-
-      <p>New here?</p>
-      <button>Create Account</button>
+    <div className="login-page">
+      <div className="login-box">
+        <h1>Travel Application</h1>
+        <label>Username</label>
+        <input type="text" />
+        <label>Password</label>
+        <input type="password" />
+        <button onClick={() => navigate('/homepage')}>Log In</button>
+        <p>New here?</p>
+        <button onClick={() => navigate('/create-account')}>Create Account</button>
+      </div>
     </div>
   );
 }
