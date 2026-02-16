@@ -6,7 +6,7 @@ function AddExperiencePage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate('/search-results');
+    navigate('/homepage');
   };
 
   return (

@@ -13,7 +13,7 @@ function LoginPage() {
         <input type="text" />
         <label>Password</label>
         <input type="password" />
-        <button onClick={() => navigate('/search-results')}>Log In</button>
+        <button onClick={() => navigate('/homepage')}>Log In</button>
         <p>New here?</p>
         <button onClick={() => navigate('/create-account')}>Create Account</button>
       </div>
