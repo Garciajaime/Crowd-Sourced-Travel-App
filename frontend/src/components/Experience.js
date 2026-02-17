@@ -1,10 +1,17 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 function Experience() {
+
+  const navigate = useNavigate(); 
+
+  const handleEditClick = () => {
+    navigate("/edit-experience")
+  }
   return (
     <>
       <div id="experience-edit-container">
-        <button>Edit</button>
+        <button onClick={handleEditClick}>Edit</button>
       </div>
       <div className="experience-container">
         <h1>Visit the Eiffel Tower</h1>
