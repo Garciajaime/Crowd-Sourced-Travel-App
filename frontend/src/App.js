@@ -8,6 +8,7 @@ import AddTripPage from "./components/AddTripPage";
 import ".//App.css";
 import Experience from "./components/Experience";
 import Homepage from "./components/Homepage";
+import EditExperiencePage from "./components/EditExperiencePage";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="/add-trip" element={<AddTripPage />} />
         <Route path="/experience" element={<Experience />} />
         <Route path="/homepage" element={<Homepage />} />
+        <Route path="/edit-experience" element={<EditExperiencePage />} />
       </Routes>
     </Router>
   );

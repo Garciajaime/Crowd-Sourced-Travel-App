@@ -4,13 +4,20 @@ import React from "react";
 import FormInput from "./FormInput";
 
 function EditExperiencePage() {
+
+    // basic submit handler for completion of form 
+    function handleSubmit(event) {
+        event.preventDefault();
+        console.log("Edit to Experience submitted");
+      }
+
   return (
     <div className="form-page">
       <div className="form-box">
 
         <h2 className="form-header">Edit Experience</h2>
 
-        <form className="form">
+        <form className="form" onSubmit={handleSubmit}>
 
           <FormInput label="Title" placeholder="Title" />
 
