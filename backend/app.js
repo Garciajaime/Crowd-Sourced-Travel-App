@@ -7,11 +7,15 @@
 // Date: 02/16/2026
 // Code based on: https://chatgpt.com/share/699393d1-06a8-800f-8920-20bcde907b28
 
+// Releasing Pool Connection for Queries
+// Date: 02/17/2026
+// Code from: https://sidorares.github.io/node-mysql2/docs#using-connection-pools
+
 import { pool } from "./connector.js";
 import express from 'express';
 
 const app = express();
-const PORT = 2000;
+const PORT = 3001;
 
 
 // Database Connection Test
@@ -20,8 +24,8 @@ app.get("/test-db", async (req, res) => {
       const [rows] = await pool.query("SELECT NOW();");
       res.json(rows[0]);
 
-      await pool.end();
-      connector.close();
+      pool.releaseConnection(conn);
+
     } catch (err) {
       res.status(500).json({ error: err.message });
     }
