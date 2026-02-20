@@ -15,7 +15,6 @@ function App() {
   const loadExperienceFeed = async () => {
     const response = await fetch("http://localhost:3001/experiences");
     const data = await response.json();
-    console.log(data);
     setExperienceFeed(data);
   };
 
