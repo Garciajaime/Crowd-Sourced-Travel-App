@@ -1,5 +1,5 @@
 // Citations
-// Express Boilerplate 
+// Express Boilerplate
 // Date: 02/16/2026
 // Code based on: https://www.geeksforgeeks.org/node-js/steps-to-create-an-express-js-application/
 
@@ -12,35 +12,68 @@
 // Code from: https://sidorares.github.io/node-mysql2/docs#using-connection-pools
 
 import { pool } from "./connector.js";
-import express from 'express';
+import express from "express";
+import cors from "cors";
 
 const app = express();
 const PORT = 3001;
 
+app.use(cors());
 
 // Database Connection Test
 app.get("/test-db", async (req, res) => {
-    try {
-      const [rows] = await pool.query("SELECT NOW();");
-      res.json(rows[0]);
+  try {
+    const [rows] = await pool.query("SELECT NOW();");
+    res.json(rows[0]);
 
-      pool.releaseConnection(conn);
-
-    } catch (err) {
-      res.status(500).json({ error: err.message });
-    }
-  });
-
-// Regular Server Test 
-app.get('/', (req, res)=>{
-    res.status(200);
-    res.send("Welcome to root URL of Server");
+    pool.releaseConnection(conn);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
-app.listen(PORT, (error) =>{
-    if(!error)
-        console.log(`Server is Successfully Running, and App is listening on port `+ PORT);
-    else 
-        console.log("Error occurred, server can't start", error);
-    }
-);
+// Regular Server Test
+app.get("/", (req, res) => {
+  res.status(200);
+  res.send("Welcome to root URL of Server");
+});
+
+// return 10 most recently added experiences for the home page feed
+app.get("/experiences", async (req, res) => {
+  try {
+    const [rows, fields] = await pool.query(
+      `
+      SELECT 
+        e.title,
+        e.description,
+        CONCAT(e.lat, ", ", e.lon) as geolocation,
+        e.image,
+        t.name as trip_name,
+        CONCAT(u.first_name, " ", u.last_name) as created_by,
+        u.user_name 
+      FROM
+        Experiences e
+      INNER JOIN 
+        Trips t on t.id = e.trip_id
+      INNER JOIN 
+        Users u on u.id = t.user_id 
+      ORDER BY
+        -- so feed is in reverse chronological order
+        e.create_datetime DESC
+      LIMIT 
+        10;
+      `,
+    );
+    res.status(200).json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.listen(PORT, (error) => {
+  if (!error)
+    console.log(
+      `Server is Successfully Running, and App is listening on port ` + PORT,
+    );
+  else console.log("Error occurred, server can't start", error);
+});
