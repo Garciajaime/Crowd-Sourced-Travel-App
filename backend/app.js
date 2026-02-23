@@ -11,14 +11,37 @@
 // Date: 02/17/2026
 // Code from: https://sidorares.github.io/node-mysql2/docs#using-connection-pools
 
+// Uploading File to Google Cloud Storage
+// Date: 02/21/26
+// Code based on: https://share.google/aimode/hF5SZeyQEP1idnFNG
+
 import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
+import { Storage } from '@google-cloud/storage';
+import multer from 'multer';
 
 const app = express();
 const PORT = 3001;
 
 app.use(cors());
+
+// Creates a Google Cloud Storage client
+const storage = new Storage({
+  projectId: 'crowd-sourced-travel-app'
+});
+
+const bucketName = 'crowd-sourced-travel-images'; 
+const bucket = storage.bucket(bucketName);
+
+// Configure Multer to store files in memory
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024, // Optional: limit file size to 5MB
+  },
+});
+
 
 // Database Connection Test
 app.get("/test-db", async (req, res) => {
@@ -68,6 +91,50 @@ app.get("/experiences", async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
+});
+
+// Upload file to Google Cloud Storage 
+app.post('/upload', upload.single('filetoupload'), (req, res, next) => {
+  if (!req.file) {
+    res.status(400).send('No file uploaded.');
+    return;
+  }
+
+  // Create a new blob (file) in the bucket
+  const blob = bucket.file(req.file.originalname);
+  
+  // Create a write stream to the bucket file
+  const blobStream = blob.createWriteStream({
+    metadata: {
+      contentType: req.file.mimetype,
+    }
+  });
+
+  blobStream.on('error', (err) => {
+    next(err);
+  });
+
+  blobStream.on('finish', async () => {
+    // The file is uploaded to GCS
+    // Make the image public if you want to access it directly via URL
+    
+    // Construct the public URL
+    const publicUrl = `https://storage.googleapis.com/crowd-sourced-travel-images/${blob.name}`;
+    
+    res.status(200).send(`File uploaded successfully. Public URL: ${publicUrl}`);
+  });
+
+  // Pipe the file buffer from memory to the GCS write stream
+  blobStream.end(req.file.buffer);
+});
+
+// Handles errors 
+app.use((err, req, res, next) => {
+  console.error("FULL ERROR:", err);
+  res.status(500).json({
+    message: err.message,
+    error: err
+  });
 });
 
 app.listen(PORT, (error) => {
