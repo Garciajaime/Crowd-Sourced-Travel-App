@@ -6,7 +6,8 @@ function Experience() {
   const navigate = useNavigate(); 
 
   const handleEditClick = () => {
-    navigate("/edit-experience")
+    // needs to navigate to specific experience using ID
+    navigate("/edit-experience/1")
   }
   return (
     <>

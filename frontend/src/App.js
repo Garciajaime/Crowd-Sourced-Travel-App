@@ -36,7 +36,7 @@ function App() {
           path="/homepage"
           element={<Homepage experiences={experiences} />}
         />
-        < Route path="/edit-experience" element={<EditExperiencePage />} />
+        < Route path="/edit-experience/:id" element={<EditExperiencePage />} />
       </Routes>
     </Router>
   );
