@@ -1,6 +1,6 @@
 import React from "react";
 
-function Homepage() {
+function Homepage({ experiences }) {
   return (
     <>
       <div className="homepage-container">
@@ -29,16 +29,15 @@ function Homepage() {
           </form>
           <h2>See the lastest experiences:</h2>
           <div className="homepage-feed-container">
-            <p>Experience 1</p>
-            <p>Experience 2</p>
-            <p>Experience 3</p>
-            <p>Experience 1</p>
-            <p>Experience 2</p>
-            <p>Experience 3</p>
-            <p>Experience 1</p>
-            <p>Experience 2</p>
-            <p>Experience 3</p>
-            <p>Experience 1</p>
+            {experiences.map((exp, i) => (
+              <ul className="feed-list">
+                <li className="feed-item">
+                  <h3>{exp.title}</h3>
+                  <p className="feed-location">{exp.created_by}</p>
+                  <p className="feed-description">{exp.description}</p>
+                </li>
+              </ul>
+            ))}
           </div>
         </div>
       </div>
