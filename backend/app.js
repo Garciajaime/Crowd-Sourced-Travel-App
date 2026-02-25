@@ -120,8 +120,11 @@ app.post('/upload', upload.single('filetoupload'), (req, res, next) => {
     
     // Construct the public URL
     const publicUrl = `https://storage.googleapis.com/crowd-sourced-travel-images/${blob.name}`;
-    
-    res.status(200).send(`File uploaded successfully. Public URL: ${publicUrl}`);
+    const successObj = {
+                  success: true,
+                  url: publicUrl
+    }
+    res.status(200).json(successObj);
   });
 
   // Pipe the file buffer from memory to the GCS write stream
