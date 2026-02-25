@@ -1,0 +1,4 @@
+env_variables:
+  DB_USER: travl-app-user
+  DB_PASSWORD: your_password
+  DB_NAME: travel-app-db
