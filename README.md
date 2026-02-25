@@ -6,7 +6,7 @@ The Crowd-Sourced Travel App is a user-driven platform for creating, discovering
 <br><br>
 This project is developed as a student-managed capstone for CS 467, with an emphasis on database design, search functionality, and modular frontend components.
 
-# Planned Features
+# Features
 * User registration and authentication
 * Create, view, update, and delete experiences
 * Search experiences by keyword and location
@@ -16,11 +16,11 @@ This project is developed as a student-managed capstone for CS 467, with an emph
 * View experiences in list and detail formats
 
 # Tech Stack
-* Frontend: React – for building modular and interactive UI components
-* Backend: Node.js with Express – for implementing server logic and RESTful APIs
-* Database: Cloud SQL (SQL-based relational database) – managed relational database for storing application data
-* Cloud Platform: Google Cloud Platform (GCP) – for hosting and deployment of the application
-* Version Control: Git and GitHub – for repository management and collaboration
+* Frontend: React 
+* Backend: Node.js with Express 
+* Database: Cloud SQL (MySQL) 
+* Cloud Platform: Google Cloud Platform (GCP) 
+* Version Control: Git and GitHub 
 
 # Repository Structure
 ```
@@ -30,25 +30,53 @@ database         # SQL schema and scripts <br>
 /docs            # Project documentation
 ```
   
-# Setup Instructions (Early Stage)
-1. Clone the repository:
-```git clone <https://github.com/Garciajaime/Crowd-Sourced-Travel-App.git>``` <br> 
+# Setup Instructions 
+1. Clone the repository: <br> 
+```git clone <https://github.com/Garciajaime/Crowd-Sourced-Travel-App.git>``` <br>
+```cd Crowd-Sourced-Travel-App``` <br> 
 
-2. Navigate to the project directory.
-   
-3. Install frontend dependencies:
+2. Frontend <br> 
+```cd frontend``` <br>
 ```npm install``` <br>
-4. Start the frontend development server:
 ```npm start``` <br>
 
-<br> At this stage, only frontend scaffolding is available. Backend and database setup instructions will be added in later progress reports.
+Runs on ```http://localhost:3000``` <br>
 
-# Project Status
-This project is in the early development phase. Current work focuses on database design research, schema planning, and frontend component scaffolding.
+3. Backend <br> 
+```cd backend``` <br>
+```npm install``` <br>
 
-# Future Updates
-This README will be updated to include:
-* Database schema and setup instructions
-* Backend API documentation
-* Complete run and deployment steps
-* Final feature list and known limitations
+Set environment variables: <br>
+
+```DB_USER=your_db_user``` <br>
+```DB_PASSWORD=your_db_password``` <br>
+```DB_NAME=your_db_name``` <br>
+
+Authenticate with Google Cloud: <br>
+
+```gcloud auth application-default login``` <br>
+
+Then start the server: <br>
+
+```node app.js``` <br>
+
+Runs on ```http://localhost:3001``` <br>
+
+# Deployment <br>
+Environment variables for deployment are read from backend.yaml <br>
+
+```
+env_variables: 
+DB_USER: travel-app-user 
+DB_PASSWORD: your_password 
+DB_NAME: travel-app-db
+```
+# API Endpoints <br>
+
+# API Endpoints <br>
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/` | Server health check |
+| GET | `/test-db` | Database connection test |
+| GET | `/experiences` | Returns 10 most recent experiences |
