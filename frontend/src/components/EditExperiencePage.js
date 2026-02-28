@@ -9,13 +9,31 @@ import React from "react";
 import FormInput from "./FormInput";
 import { useParams } from "react-router-dom"
 import { useState, useEffect } from "react";
+import Notification from "./Notification";
 
 function EditExperiencePage() {
+
+    const [notification, setNotification] = useState({
+      message: "",
+      type: ""
+    });
 
     // basic submit handler for completion of form 
     function handleSubmit(event) {
         event.preventDefault();
         console.log({ title, dateTime, description, latitude, longitude, rating, image });
+
+        setNotification({
+          message: "Experience saved successfully!",
+          type: "success"
+        });
+
+        setTimeout(() => {
+        setNotification({
+          message: "", 
+          type: ""
+        });
+           }, 3000);
       }
 
       const { id } = useParams(); 
@@ -73,6 +91,8 @@ function EditExperiencePage() {
   return (
     <div className="form-page">
       <div className="form-box">
+
+        <Notification message={notification.message} type={notification.type} />
 
         <h2 className="form-header">Edit Experience</h2>
 
