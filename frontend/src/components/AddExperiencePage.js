@@ -1,3 +1,17 @@
+// Citations
+// Using Fetch
+// Date: 02/25/26
+// Based on: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+
+// Using FormData
+// Date: 02/25/26
+// Based on: https://www.youtube.com/watch?v=SaEc7jLWvGY&list=LL&index=1
+
+// Form Append
+// Date: 02/25/26
+// Based on: https://developer.mozilla.org/en-US/docs/Web/API/FormData/append
+
+
 import React from "react";
 import { useNavigate } from 'react-router-dom';
 
@@ -14,7 +28,7 @@ function AddExperiencePage() {
 
     // Send the image to be uploaded to Google Cloud Storage
     const imageForm = new FormData();
-    imageForm.append("image", imageFile);
+    imageForm.append("filetoupload", imageFile);
     try {
       const response = await fetch(imageUploadURL, {
         method: "POST",
