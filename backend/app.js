@@ -95,12 +95,13 @@ app.get("/experiences/search", async (req, res) => {
       WHERE
         e.title LIKE ? OR
         e.description LIKE ? OR
-        CONCAT(e.lat, ", ", e.lon) LIKE ?
+        CONCAT(e.lat, ", ", e.lon) LIKE ? OR
+        t.name LIKE ?
       ORDER BY
         e.create_datetime DESC
       LIMIT 20;
       `,
-      [searchTerm, searchTerm, searchTerm]
+      [searchTerm, searchTerm, searchTerm, searchTerm],
     );
 
     res.status(200).json(rows);
