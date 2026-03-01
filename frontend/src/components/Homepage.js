@@ -1,8 +1,11 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-function Homepage({ experiences }) {
-  const [searchQuery, setSearchQuery] = useState('');
+function Homepage({ experiences, setExperience }) {
+  const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState(null);
+
+  const navigate = useNavigate();
 
   const handleSearch = async (e) => {
     const query = e.target.value;
@@ -14,7 +17,9 @@ function Homepage({ experiences }) {
     }
 
     try {
-      const response = await fetch(`http://localhost:3001/experiences/search?query=${query}`);
+      const response = await fetch(
+        `http://localhost:3001/experiences/search?query=${query}`,
+      );
       const data = await response.json();
       setSearchResults(data);
     } catch (err) {
@@ -22,7 +27,13 @@ function Homepage({ experiences }) {
     }
   };
 
-  const displayedExperiences = searchResults !== null ? searchResults : experiences;
+  function handleExperienceClick(exp) {
+    setExperience(exp);
+    navigate("/experience");
+  }
+
+  const displayedExperiences =
+    searchResults !== null ? searchResults : experiences;
 
   return (
     <>
@@ -55,15 +66,19 @@ function Homepage({ experiences }) {
           <h2>See the latest experiences:</h2>
           <div className="homepage-feed-container">
             {displayedExperiences.length > 0 ? (
-              displayedExperiences.map((exp, i) => (
-                <ul key={i} className="feed-list">
-                  <li className="feed-item">
+              <ul className="feed-list">
+                {displayedExperiences.map((exp, i) => (
+                  <li
+                    key={i}
+                    className="feed-item"
+                    onClick={() => handleExperienceClick(exp)}
+                  >
                     <h3>{exp.title}</h3>
                     <p className="feed-location">{exp.created_by}</p>
                     <p className="feed-description">{exp.description}</p>
                   </li>
-                </ul>
-              ))
+                ))}
+              </ul>
             ) : (
               <p>No experiences found.</p>
             )}
@@ -75,3 +90,4 @@ function Homepage({ experiences }) {
 }
 
 export default Homepage;
+

@@ -10,6 +10,7 @@ import Homepage from "./components/Homepage";
 
 function App() {
   const [experiences, setExperienceFeed] = useState([]);
+  const [experience, setExperience] = useState();
 
   const loadExperienceFeed = async () => {
     const response = await fetch("http://localhost:3001/experiences");
@@ -28,10 +29,15 @@ function App() {
         <Route path="/create-account" element={<CreateAccountPage />} />
         <Route path="/add-experience" element={<AddExperiencePage />} />
         <Route path="/add-trip" element={<AddTripPage />} />
-        <Route path="/experience" element={<Experience />} />
+        <Route
+          path="/experience"
+          element={<Experience experience={experience} />}
+        />
         <Route
           path="/homepage"
-          element={<Homepage experiences={experiences} />}
+          element={
+            <Homepage experiences={experiences} setExperience={setExperience} />
+          }
         />
       </Routes>
     </Router>

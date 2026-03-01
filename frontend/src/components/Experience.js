@@ -1,25 +1,24 @@
 import React from "react";
 
-function Experience() {
+function Experience({ experience }) {
   return (
     <>
       <div id="experience-edit-container">
         <button>Edit</button>
       </div>
       <div className="experience-container">
-        <h1>Visit the Eiffel Tower</h1>
+        <h1>{experience.title}</h1>
+        <p>{experience.created_by}</p>
         <img
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg/960px-Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"
           alt="placeholder"
           height="300px"
         ></img>
         <ul>
-          <li>Paris</li>
-          <li>March 15, 2025</li>
-          <li>
-            I went to see the Eiffel Tower. We went to the top. Quite a view!
-          </li>
-          <li>Lat: 47.4444, Lon: 116.344</li>
+          <li>{experience.trip_name}</li>
+          <li>{experience.date}</li>
+          <li>{experience.description}</li>
+          <li>{experience.geolocation}</li>
         </ul>
         <div className="experience-rating-container">
           <p>Average rating: 3.7/5</p>
