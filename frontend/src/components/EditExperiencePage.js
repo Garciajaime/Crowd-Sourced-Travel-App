@@ -36,7 +36,7 @@ function EditExperiencePage() {
            }, 3000);
       }
 
-      const { id } = useParams(); 
+      // const { id } = useParams(); 
 
       // storing form data, variables 
       const [title, setTitle] = useState(""); 
