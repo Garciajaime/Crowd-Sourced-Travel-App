@@ -2,6 +2,12 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 
 function Experience({ experience }) {
+  const navigate = useNavigate(); 
+
+  function handleEditClick() {
+    navigate("/edit-experience");
+  }
+
   return (
     <>
       <div id="experience-edit-container">

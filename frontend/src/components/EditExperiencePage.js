@@ -5,88 +5,77 @@
 // https://react.dev/reference/react/useEffect
 // components/EditExperiencePage.jsx
 
+// editing title, description, lat and long
+
 import React from "react";
 import FormInput from "./FormInput";
-// import { useParams } from "react-router-dom"
 import { useState, useEffect } from "react";
 import Notification from "./Notification";
 
-function EditExperiencePage() {
 
-    const [notification, setNotification] = useState({
+function EditExperiencePage( { experience }) {
+  
+  const [notification, setNotification] = useState({
       message: "",
       type: ""
-    });
+  });
 
-    // basic submit handler for completion of form 
-    function handleSubmit(event) {
-        event.preventDefault();
-        console.log({ title, dateTime, description, latitude, longitude, rating, image });
+  // storing form data, variables 
+  // only title, description, lat and long can be edited by user. 
+  const [title, setTitle] = useState(""); 
+  const [description, setDescription] = useState(""); 
+  const [latitude, setLatitude] = useState(""); 
+  const [longitude, setLongitude] = useState(""); 
 
-        setNotification({
-          message: "Experience saved successfully!",
-          type: "success"
-        });
+  // read-only
+  const [date, setDate] = useState(""); 
+  const [image, setImage] = useState("");
+  const [rating, setRating] = useState(""); 
 
-        setTimeout(() => {
-        setNotification({
-          message: "", 
-          type: ""
-        });
-           }, 3000);
+  useEffect(() => {
+      if (!experience) return; 
+
+      setTitle(experience.title || "");
+      setDescription(experience.description || ""); 
+
+      if (experience.geolocation) {
+        const [lat, lon] = experience.geolocation.split(",").map((v) => v.trim());
+        setLatitude(lat || "");
+        setLongitude(lon || "");
+      } else {
+        setLatitude("");
+        setLongitude("");
       }
 
-      // const { id } = useParams(); 
+      setDate(experience.date || "");
+      setImage(experience.image || "");
+      setRating(experience.rating || "");
+    }, [experience]); 
 
-      // storing form data, variables 
-      const [title, setTitle] = useState(""); 
-      const [dateTime, setDateTime] = useState(""); 
-      const [description, setDescription] = useState(""); 
-      const [latitude, setLatitude] = useState(""); 
-      const [longitude, setLongitude] = useState(""); 
-      const [image, setImage] = useState("");
-      const [rating, setRating] = useState(""); 
+  function handleSubmit(event) {
+      event.preventDefault();
+      
+      const updateData = {
+        title,
+        description, 
+        lat: latitude, 
+        lon: longitude,
+      };
 
-      useEffect(() => {
-        const fakeData = {
-        title: "Test Trip",
-        dateTime: "2025-03-15T12:00",
-        description: "Saw Eiffel Tower",
-        latitude: "48.8584",
-        longitude: "2.2945",
-        rating: "5"
-        };
+      console.log("Successfully updated experience: ", updateData);
 
-        setTitle(fakeData.title);
-        setDateTime(fakeData.dateTime);
-        setDescription(fakeData.description);
-        setLatitude(fakeData.latitude);
-        setLongitude(fakeData.longitude);
-        setRating(fakeData.rating);
-        }, []);
+      setNotification({
+        message: "Experience saved successfully!",
+        type: "success"
+      });
 
-
-      // // fetch the specific experience to edit
-      // useEffect(() => {
-      //     async function fetchExperience() {
-      //       try {
-      //         const response = await fetch(`http://localhost:3001/experiences/${id}`);
-      //         const data = await response.json(); 
-      //         setTitle(data.title || ""); 
-      //         setDateTime(data.dateTime || "");
-      //         setDescription(data.description || "");
-      //         setLatitude(data.latitude || "");
-      //         setLongitude(data.longitude || "");
-      //         setImage(data.image || "");
-      //         setRating(data.rating || "");
-
-      //       } catch (error) {
-
-      //         console.error(error); 
-      //       }
-      //     }; fetchExperience();
-      // }, [id]);
-
+      setTimeout(() => {
+      setNotification({
+        message: "", 
+        type: ""
+      });
+          }, 3000);
+    }
 
   return (
     <div className="form-page">
@@ -103,10 +92,11 @@ function EditExperiencePage() {
             value={title}
             onChange={(e) =>setTitle(e.target.value)} />
 
-          <FormInput label="Date / Time" 
-            type="datetime-local" 
-            value={dateTime}
-            onChange={(e) =>setDateTime(e.target.value)}/>
+          <FormInput label="Date" 
+            type="date" 
+            value={date}
+            readOnly
+            />
 
           <label>Description</label>
             <textarea
@@ -123,14 +113,13 @@ function EditExperiencePage() {
             value={longitude}
             onChange={(e) =>setLongitude(e.target.value)}/>
 
-          <input type="file"
-            onChange={(e) => setImage(e.target.files[0])}/>
+          <img src={image} alt="Experience" height="200px" />
 
-          <input type="number"
-            min="1"
-            max="5"
+          <FormInput
+            label="Rating"
+            type="number"
             value={rating}
-            onChange={(e) => setRating(e.target.value)}/>
+            readOnly/>
 
           <button type="submit">Save Changes</button>
 
