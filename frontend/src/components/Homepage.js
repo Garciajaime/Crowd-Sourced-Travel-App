@@ -1,6 +1,40 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-function Homepage({ experiences }) {
+function Homepage({ experiences, setExperience }) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState(null);
+
+  const navigate = useNavigate();
+
+  const handleSearch = async (e) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+
+    if (query.length === 0) {
+      setSearchResults(null);
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `http://localhost:3001/experiences/search?query=${query}`,
+      );
+      const data = await response.json();
+      setSearchResults(data);
+    } catch (err) {
+      console.error("Search failed:", err);
+    }
+  };
+
+  function handleExperienceClick(exp) {
+    setExperience(exp);
+    navigate("/experience");
+  }
+
+  const displayedExperiences =
+    searchResults !== null ? searchResults : experiences;
+
   return (
     <>
       <div className="homepage-container">
@@ -19,25 +53,35 @@ function Homepage({ experiences }) {
           </p>
         </div>
         <div className="homepage-right-panel">
-          <form>
+          <form onSubmit={(e) => e.preventDefault()}>
             <input
               type="text"
               id="experience-search-bar"
               name="experience-search-bar"
               placeholder="Search for experiences"
-            ></input>
+              value={searchQuery}
+              onChange={handleSearch}
+            />
           </form>
-          <h2>See the lastest experiences:</h2>
+          <h2>See the latest experiences:</h2>
           <div className="homepage-feed-container">
-            {experiences.map((exp, i) => (
+            {displayedExperiences.length > 0 ? (
               <ul className="feed-list">
-                <li className="feed-item">
-                  <h3>{exp.title}</h3>
-                  <p className="feed-location">{exp.created_by}</p>
-                  <p className="feed-description">{exp.description}</p>
-                </li>
+                {displayedExperiences.map((exp, i) => (
+                  <li
+                    key={i}
+                    className="feed-item"
+                    onClick={() => handleExperienceClick(exp)}
+                  >
+                    <h3>{exp.title}</h3>
+                    <p className="feed-location">{exp.created_by}</p>
+                    <p className="feed-description">{exp.description}</p>
+                  </li>
+                ))}
               </ul>
-            ))}
+            ) : (
+              <p>No experiences found.</p>
+            )}
           </div>
         </div>
       </div>
@@ -46,3 +90,4 @@ function Homepage({ experiences }) {
 }
 
 export default Homepage;
+

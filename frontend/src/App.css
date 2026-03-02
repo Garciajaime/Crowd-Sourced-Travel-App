@@ -127,6 +127,10 @@
   margin: auto;
 }
 
+.experience-container h1 {
+  margin-bottom: 0;
+}
+
 .experience-rating-container {
   display: flex;
   flex-direction: column;

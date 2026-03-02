@@ -50,7 +50,8 @@ app.get("/experiences", async (req, res) => {
         e.image,
         t.name as trip_name,
         CONCAT(u.first_name, " ", u.last_name) as created_by,
-        u.user_name 
+        u.user_name,
+        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
       FROM
         Experiences e
       INNER JOIN 
@@ -64,6 +65,47 @@ app.get("/experiences", async (req, res) => {
         10;
       `,
     );
+    res.status(200).json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Search experiences by keyword or location
+app.get("/experiences/search", async (req, res) => {
+  try {
+    const { query } = req.query;
+    const searchTerm = `%${query}%`;
+
+    const [rows] = await pool.query(
+      `
+      SELECT 
+        e.title,
+        e.description,
+        CONCAT(e.lat, ", ", e.lon) as geolocation,
+        e.image,
+        t.name as trip_name,
+        CONCAT(u.first_name, " ", u.last_name) as created_by,
+        u.user_name,
+        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
+      FROM
+        Experiences e
+      INNER JOIN 
+        Trips t on t.id = e.trip_id
+      INNER JOIN 
+        Users u on u.id = t.user_id 
+      WHERE
+        e.title LIKE ? OR
+        e.description LIKE ? OR
+        CONCAT(e.lat, ", ", e.lon) LIKE ? OR
+        t.name LIKE ?
+      ORDER BY
+        e.create_datetime DESC
+      LIMIT 20;
+      `,
+      [searchTerm, searchTerm, searchTerm, searchTerm],
+    );
+
     res.status(200).json(rows);
   } catch (err) {
     res.status(500).json({ error: err.message });

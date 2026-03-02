@@ -2,7 +2,6 @@ import { React, useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LoginPage from "./components/LoginPage";
 import CreateAccountPage from "./components/CreateAccountPage";
-import SearchResultsPage from "./components/SearchResultsPage";
 import AddExperiencePage from "./components/AddExperiencePage";
 import AddTripPage from "./components/AddTripPage";
 import ".//App.css";
@@ -12,6 +11,7 @@ import EditExperiencePage from "./components/EditExperiencePage";
 
 function App() {
   const [experiences, setExperienceFeed] = useState([]);
+  const [experience, setExperience] = useState();
 
   const loadExperienceFeed = async () => {
     const response = await fetch("http://localhost:3001/experiences");
@@ -28,13 +28,17 @@ function App() {
       <Routes>
         <Route path="/" element={<LoginPage />} />
         <Route path="/create-account" element={<CreateAccountPage />} />
-        <Route path="/search-results" element={<SearchResultsPage />} />
         <Route path="/add-experience" element={<AddExperiencePage />} />
         <Route path="/add-trip" element={<AddTripPage />} />
-        <Route path="/experience" element={<Experience />} />
+        <Route
+          path="/experience"
+          element={<Experience experience={experience} />}
+        />
         <Route
           path="/homepage"
-          element={<Homepage experiences={experiences} />}
+          element={
+            <Homepage experiences={experiences} setExperience={setExperience} />
+          }
         />
         < Route path="/edit-experience/:id" element={<EditExperiencePage />} />
       </Routes>
