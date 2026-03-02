@@ -5,7 +5,7 @@
 // https://react.dev/reference/react/useEffect
 // components/EditExperiencePage.jsx
 
-// editing title, description, lat and long
+// updating title, description, lat and long
 
 import React from "react";
 import FormInput from "./FormInput";
@@ -52,30 +52,46 @@ function EditExperiencePage( { experience }) {
       setRating(experience.rating || "");
     }, [experience]); 
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
       event.preventDefault();
       
       const updateData = {
+        originalTitle: experience.title, 
         title,
         description, 
-        lat: latitude, 
-        lon: longitude,
+        lat: parseFloat(latitude), 
+        lon: parseFloat(longitude),
       };
 
-      console.log("Successfully updated experience: ", updateData);
+      try {
+        const response = await fetch("http://localhost:3001/experiences", {
+          method: "PUT",
+          headers: {"Content-Type": "application/json"}, 
+          body: JSON.stringify(updateData),
+        });
+        
+        if (!response.ok) throw new Error ("Update Failed");
 
-      setNotification({
-        message: "Experience saved successfully!",
-        type: "success"
-      });
+        console.log("Successfully updated experience: ", updateData);
 
-      setTimeout(() => {
-      setNotification({
-        message: "", 
-        type: ""
-      });
-          }, 3000);
-    }
+        setNotification({
+          message: "Experience saved successfully!",
+          type: "success"
+        });
+      } catch (err) {
+        setNotification({
+          message: err.message,
+          type: "error",
+        });
+      }
+
+        setTimeout(() => {
+        setNotification({
+          message: "", 
+          type: ""
+        });
+            }, 3000); 
+  }
 
   return (
     <div className="form-page">

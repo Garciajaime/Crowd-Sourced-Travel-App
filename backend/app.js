@@ -19,6 +19,7 @@ const app = express();
 const PORT = 3001;
 
 app.use(cors());
+app.use(express.json());
 
 // Database Connection Test
 app.get("/test-db", async (req, res) => {
@@ -111,6 +112,32 @@ app.get("/experiences/search", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// Editing an experience (updating)
+app.put("/experiences", async (req, res) => {
+  console.log(req.body);
+  try {
+    const { originalTitle, title, description, lat, lon } = req.body; 
+
+    const [rows] = await pool.query(
+
+      `UPDATE Experiences
+      SET title = ?,
+	    description = ?,
+ 	    lat = ?,
+ 	    lon = ?
+      WHERE
+        title = ?`, 
+      [title, description, lat, lon, originalTitle]
+    );
+
+    res.status(200).json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+  }
+);
+
 
 app.listen(PORT, (error) => {
   if (!error)
