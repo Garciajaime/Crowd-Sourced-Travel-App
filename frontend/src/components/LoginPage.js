@@ -1,10 +1,14 @@
 // components/LoginPage.jsx
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import LoginButton from "./LoginButton";
+import { useAuth0 } from "@auth0/auth0-react";
+
 
 function LoginPage() {
-  const navigate = useNavigate();
+  const { loginWithRedirect } = useAuth0();
+  // Redirect to Auth0 Signup Page
+  const signup = () =>
+    loginWithRedirect({ authorizationParams: { screen_hint: "signup" } });
 
   return (
     <div className="login-page">
@@ -12,7 +16,7 @@ function LoginPage() {
         <h1>Travel Application</h1>
         <LoginButton />
         <p>New here?</p>
-        <button onClick={() => navigate('/create-account')}>Create Account</button>
+        <button onClick={signup}>Create Account</button>
       </div>
     </div>
   );
