@@ -11,9 +11,11 @@ import React from "react";
 import FormInput from "./FormInput";
 import { useState, useEffect } from "react";
 import Notification from "./Notification";
+import { useNavigate } from "react-router-dom";
 
 
-function EditExperiencePage( { experience }) {
+function EditExperiencePage( { experience, refreshFeed }) {
+  const navigate = useNavigate();
   
   const [notification, setNotification] = useState({
       message: "",
@@ -72,12 +74,13 @@ function EditExperiencePage( { experience }) {
         
         if (!response.ok) throw new Error ("Update Failed");
 
-        console.log("Successfully updated experience: ", updateData);
-
         setNotification({
           message: "Experience saved successfully!",
           type: "success"
         });
+
+        await refreshFeed()
+        navigate('/homepage')
       } catch (err) {
         setNotification({
           message: err.message,

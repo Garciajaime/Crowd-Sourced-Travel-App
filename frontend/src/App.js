@@ -42,7 +42,7 @@ function App() {
         />
         < Route 
           path="/edit-experience/" 
-          element={<EditExperiencePage experience={experience} />
+          element={<EditExperiencePage experience={experience} refreshFeed={loadExperienceFeed}/>
           } 
         />
       </Routes>
