@@ -20,6 +20,8 @@ root.render(
       authorizationParams={{
         redirect_uri: window.location.origin + "/homepage"
       }}
+      cacheLocation="localstorage"
+      useRefreshTokens={true}
     >
       <App />
     </Auth0Provider>

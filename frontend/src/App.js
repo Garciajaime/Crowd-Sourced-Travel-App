@@ -1,6 +1,7 @@
 // Citations
 // Auth0 Portion
 // based on: https://auth0.com/docs/quickstart/spa/react
+// based on: https://chatgpt.com/share/69a74ce1-8284-800f-994c-52e969b334f0
 
 import { React, useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
