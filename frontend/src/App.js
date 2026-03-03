@@ -12,6 +12,7 @@ import AddTripPage from "./components/AddTripPage";
 import ".//App.css";
 import Experience from "./components/Experience";
 import Homepage from "./components/Homepage";
+import EditExperiencePage from "./components/EditExperiencePage";
 import { useAuth0 } from '@auth0/auth0-react';
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -19,6 +20,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
   const { isAuthenticated, isLoading, error } = useAuth0();
   const [experiences, setExperienceFeed] = useState([]);
+  const [experience, setExperience] = useState();
 
   const loadExperienceFeed = async () => {
     const response = await fetch("http://localhost:3001/experiences");
@@ -60,9 +62,18 @@ function App() {
         <Route path="/homepage"
           element={
           <ProtectedRoute>
-          <Homepage experiences={experiences} />
+          <Homepage experiences={experiences} setExperience={setExperience}/>
           </ProtectedRoute> 
         }
+        />
+        < Route 
+          path="/edit-experience/" 
+          element={
+          <ProtectedRoute>
+          <EditExperiencePage experience={experience} refreshFeed={loadExperienceFeed}/>
+          </ProtectedRoute>  
+          
+          } 
         />
       </Routes>
     </Router>
