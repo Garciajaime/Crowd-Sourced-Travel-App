@@ -11,7 +11,8 @@ SELECT
 	e.image,
 	t.name as trip_name,
 	CONCAT(u.first_name, " ", u.last_name) as created_by,
-	u.user_name 
+	u.user_name,
+  DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
 FROM
 	Experiences e
 INNER JOIN 
@@ -30,7 +31,8 @@ SELECT
 	e.image,
 	t.name as trip_name,
 	CONCAT(u.first_name, " ", u.last_name) as created_by,
-	u.user_name 
+	u.user_name,
+  DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
 FROM
 	Experiences e
 INNER JOIN 
