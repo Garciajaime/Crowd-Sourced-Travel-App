@@ -1,3 +1,7 @@
+// Citations
+// Auth0 Redirect
+// Based on: https://auth0.com/docs/quickstart/spa/react
+
 // components/LoginPage.jsx
 import React from "react";
 import LoginButton from "./LoginButton";

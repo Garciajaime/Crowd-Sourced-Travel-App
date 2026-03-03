@@ -12,6 +12,7 @@ import ".//App.css";
 import Experience from "./components/Experience";
 import Homepage from "./components/Homepage";
 import { useAuth0 } from '@auth0/auth0-react';
+import ProtectedRoute from "./components/ProtectedRoute";
 
 
 function App() {
@@ -32,14 +33,35 @@ function App() {
   return (
     <Router>
       <Routes>
+        {/* Public Routes */}
         <Route path="/" element={<LoginPage />} />
         <Route path="/create-account" element={<CreateAccountPage />} />
-        <Route path="/add-experience" element={<AddExperiencePage />} />
-        <Route path="/add-trip" element={<AddTripPage />} />
-        <Route path="/experience" element={<Experience />} />
-        <Route
-          path="/homepage"
-          element={<Homepage experiences={experiences} />}
+
+        {/* Protected Routes */}
+        <Route path="/add-experience" element={
+          <ProtectedRoute>
+          <AddExperiencePage />
+          </ProtectedRoute>
+        } 
+        />
+        <Route path="/add-trip" element={
+          <ProtectedRoute>
+            <AddTripPage />
+          </ProtectedRoute>
+          } 
+          />
+        <Route path="/experience" element={
+          <ProtectedRoute>
+            <Experience />
+          </ProtectedRoute>
+          } 
+          />
+        <Route path="/homepage"
+          element={
+          <ProtectedRoute>
+          <Homepage experiences={experiences} />
+          </ProtectedRoute> 
+        }
         />
       </Routes>
     </Router>
