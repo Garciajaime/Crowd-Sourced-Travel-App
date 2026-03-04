@@ -1,5 +1,6 @@
 // components/CreateAccountPage.jsx
 import React from "react";
+import FormInput from "./FormInput";
 
 const createAccountURL = "http://localhost:3001/create-account"
 
@@ -7,53 +8,41 @@ function CreateAccountPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    const data = {
-      firstName: e.target.firstName.value,
-      lastName: e.target.lastName.value,
-      email: e.target.email.value,
-      password: e.target.password.value,
-    };
+    // Create Form Data to extract form elements
+    const formData = new FormData(e.target);
 
     try {
       const response = await fetch(createAccountURL, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
+        body: formData,
       });
-
-      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(`Response status: ${response.status}`);
+      }
+      const result = await response.text();
       console.log(result);
     } catch (error) {
-      console.error(error);
+      console.error(error.message);
     }
+
+    //navigate('/login');
   };
 
   return (
-    <div className="form-page">
-      <div className="form-box">
-        <h2 className="form-header">New Here? Create Account</h2>
-
-        <form onSubmit={handleSubmit}>
-          <label>First Name</label>
-          <input name="firstName" placeholder="Enter first name" />
-
-          <label>Last Name</label>
-          <input name="lastName" placeholder="Enter last name" />
-
-          <label>Email</label>
-          <input name="email" placeholder="Enter email" />
-
-          <label>Password</label>
-          <input name="password" type="password" placeholder="Enter password" />
-
-          <button type="submit">Submit</button>
-        </form>
-      </div>
-    </div>
-  );
+   <div className="form-page">
+     <div className="form-box">
+       <h2 className="form-header">New Here? Create Account</h2>
+       <form className="form" onSubmit={handleSubmit}>
+         <FormInput inputName="firstName" label="First Name" placeholder="Enter first name" />
+         <FormInput inputName="lastName" label="Last Name" placeholder="Enter last name" />
+         <FormInput inputName="email" label="email" placeholder="Enter email" />
+         <FormInput inputName="password" label="Password" type="password" placeholder="Enter password" />
+         
+         <button type="submit">Submit</button>
+       </form>
+     </div>
+   </div>
+ );
 }
 
 export default CreateAccountPage;

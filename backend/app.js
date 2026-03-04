@@ -14,12 +14,21 @@
 import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
+import multer from 'multer';
 
 const app = express();
 const PORT = 3001;
 
 app.use(cors());
 app.use(express.json());
+
+// Configure Multer to store files in memory
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024, // Optional: limit file size to 5MB
+  },
+});
 
 // Database Connection Test
 app.get("/test-db", async (req, res) => {
@@ -40,12 +49,9 @@ app.get("/", (req, res) => {
 });
 
 // User Creation
-app.post('/create-account', (req, res) => {
-  const firstName = req.body.firstName; 
-  const lastName = req.body.lastName;
-  const password = req.body.password
-  const email = req.body.email;
-
+app.post('/create-account', upload.none(), (req, res) => {
+  // Access the form data from req.body
+  console.log(req.body);
   res.status(200).send('Form submitted successfully!');
 });
 
