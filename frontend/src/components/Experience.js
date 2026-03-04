@@ -23,7 +23,7 @@ function Experience({ experience, refreshFeed }) {
   }
 
   const formatRating = (num) => {
-    if (num % 1 == 0) {
+    if (num % 1 === 0) {
       return parseInt(num);
     } else {
       return num;
