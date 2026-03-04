@@ -43,7 +43,7 @@ function CreateAccountPage() {
           <label>Last Name</label>
           <input name="lastName" placeholder="Enter last name" />
 
-          <label>Username</label>
+          <label>Email</label>
           <input name="email" placeholder="Enter email" />
 
           <label>Password</label>
