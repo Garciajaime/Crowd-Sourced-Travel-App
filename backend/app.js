@@ -44,6 +44,16 @@ app.get("/experiences", async (req, res) => {
   try {
     const [rows, fields] = await pool.query(
       `
+      WITH ratings as (
+        SELECT 
+          experience_id,
+          ROUND(AVG(rating), 1) as avg_rating,
+          COUNT(*) as num_ratings
+        FROM
+          ExperienceRatings
+        GROUP BY
+          experience_id
+      )
       SELECT 
         e.title,
         e.description,
@@ -52,13 +62,18 @@ app.get("/experiences", async (req, res) => {
         t.name as trip_name,
         CONCAT(u.first_name, " ", u.last_name) as created_by,
         u.user_name,
-        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
+        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date,
+        r.avg_rating,
+        r.num_ratings,
+        e.id
       FROM
         Experiences e
       INNER JOIN 
         Trips t on t.id = e.trip_id
       INNER JOIN 
         Users u on u.id = t.user_id 
+      INNER JOIN
+        ratings r on r.experience_id = e.id
       ORDER BY
         -- so feed is in reverse chronological order
         e.create_datetime DESC
@@ -80,6 +95,16 @@ app.get("/experiences/search", async (req, res) => {
 
     const [rows] = await pool.query(
       `
+      WITH ratings as (
+        SELECT 
+          experience_id,
+          ROUND(AVG(rating), 1) as avg_rating,
+          COUNT(*) as num_ratings
+        FROM
+          ExperienceRatings
+        GROUP BY
+          experience_id
+      )
       SELECT 
         e.title,
         e.description,
@@ -88,13 +113,18 @@ app.get("/experiences/search", async (req, res) => {
         t.name as trip_name,
         CONCAT(u.first_name, " ", u.last_name) as created_by,
         u.user_name,
-        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
+        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date,
+        r.avg_rating,
+        r.num_ratings,
+        e.id
       FROM
         Experiences e
       INNER JOIN 
         Trips t on t.id = e.trip_id
       INNER JOIN 
         Users u on u.id = t.user_id 
+      INNER JOIN
+        ratings r on r.experience_id = e.id
       WHERE
         e.title LIKE ? OR
         e.description LIKE ? OR
@@ -117,27 +147,54 @@ app.get("/experiences/search", async (req, res) => {
 app.put("/experiences", async (req, res) => {
   console.log(req.body);
   try {
-    const { originalTitle, title, description, lat, lon } = req.body; 
+    const { originalTitle, title, description, lat, lon } = req.body;
 
     const [rows] = await pool.query(
-
       `UPDATE Experiences
       SET title = ?,
 	    description = ?,
  	    lat = ?,
  	    lon = ?
       WHERE
-        title = ?`, 
-      [title, description, lat, lon, originalTitle]
+        title = ?`,
+      [title, description, lat, lon, originalTitle],
     );
 
     res.status(200).json(rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
-  }
-);
+});
 
+// submit a new rating
+app.post("/rate-experience/:experience_id/:user_id/:rating", async (req, res) => {
+  console.log('get rating')
+  try {
+    const {experience_id, user_id, rating} = req.params
+    // if the user has already rated this, update the rating
+    const [result] = await pool.query(
+      `UPDATE 
+        ExperienceRatings 
+       SET 
+        rating = ? 
+       WHERE 
+        user_id = ? AND 
+        experience_id = ?`,
+      [rating, user_id, experience_id]
+    );
+    // If no rows were updated, add the new rating
+    if (result.affectedRows === 0) {
+      await pool.query(
+        "INSERT INTO ExperienceRatings VALUES (?, ?, ?)",
+        [user_id, experience_id, rating]
+      );
+    }
+    res.status(200).json({succes: true});
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: err.message });
+  }
+})
 
 app.listen(PORT, (error) => {
   if (!error)

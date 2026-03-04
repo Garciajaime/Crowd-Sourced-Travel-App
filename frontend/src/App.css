@@ -137,6 +137,7 @@
   align-items: center;
 }
 
+
 .homepage-container {
   display: flex;
   flex-direction: row;
@@ -532,10 +533,27 @@
 }
 
 .notification.success {
-  background-color: #4CAF50;
+  background-color: #4caf50;
 }
 
 .notification.error {
   background-color: #f44336;
 }
+
+
+.experience-buttons-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1em;
+}
+
+.rating-range-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
 

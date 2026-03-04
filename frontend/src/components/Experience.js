@@ -1,18 +1,41 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 
-function Experience({ experience }) {
-  const navigate = useNavigate(); 
+function Experience({ experience, refreshFeed }) {
+  const [rating, setRating] = useState(3);
+  const navigate = useNavigate();
 
   function handleEditClick() {
     navigate("/edit-experience");
   }
 
+  function handleHomeClick() {
+    navigate("/homepage");
+  }
+
+  async function handleRateClick() {
+    // NOTE: need to update this once user authentication is complete
+    const tempUserId = 4
+    await fetch(`http://localhost:3001/rate-experience/${experience.id}/${tempUserId}/${rating}/`, {method: 'POST'})
+    await refreshFeed()
+    navigate("/homepage");
+  }
+
+  const formatRating = (num) => {
+    if (num % 1 == 0) {
+      return parseInt(num);
+    } else {
+      return num;
+    }
+  };
+
+  const formatRatingCount = (num) => {
+    return num > 1 ? `${num} ratings` : `${num} rating`;
+  };
+
   return (
     <>
-      <div id="experience-edit-container">
-        <button onClick={handleEditClick}>Edit</button>
-      </div>
       <div className="experience-container">
         <h1>{experience.title}</h1>
         <p>{experience.created_by}</p>
@@ -28,8 +51,28 @@ function Experience({ experience }) {
           <li>{experience.geolocation}</li>
         </ul>
         <div className="experience-rating-container">
-          <p>Average rating: 3.7/5</p>
-          <button>Add you rating</button>
+          <p>
+            Average rating: {formatRating(experience.avg_rating)}/5 (
+            {formatRatingCount(experience.num_ratings)})
+          </p>
+        </div>
+        <div className="experience-buttons-container">
+          <button onClick={handleRateClick}>Rate</button>
+          <button onClick={handleEditClick}>Edit</button>
+          <button onClick={handleHomeClick}>Home</button>
+        </div>
+        <div className="rating-range-container">
+          <p>New rating: {rating}</p>
+          <input
+            type="range"
+            id="rating"
+            name="rating"
+            min="1"
+            max="5"
+            step="1"
+            value={rating}
+            onChange={(e) => setRating(e.target.value)}
+              />
         </div>
       </div>
     </>

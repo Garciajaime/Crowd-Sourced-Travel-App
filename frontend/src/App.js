@@ -32,7 +32,7 @@ function App() {
         <Route path="/add-trip" element={<AddTripPage />} />
         <Route
           path="/experience"
-          element={<Experience experience={experience} />}
+          element={<Experience experience={experience} refreshFeed={loadExperienceFeed} />}
         />
         <Route
           path="/homepage"
