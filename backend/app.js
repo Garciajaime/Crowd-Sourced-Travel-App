@@ -15,12 +15,20 @@ import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
 import multer from 'multer';
+import { ManagementClient } from "auth0";
 
 const app = express();
 const PORT = 3001;
 
 app.use(cors());
 app.use(express.json());
+
+// Set up Connection with Auth0 Machine App
+const management = new ManagementClient({
+  domain: process.env.REACT_APP_AUTH0_DOMAIN,
+  clientId: process.env.MACHINE_APP_AUTH0_CLIENT_ID,
+  clientSecret: process.env.MACHINE_APP_AUTH0_CLIENT_SECRET,
+});
 
 // Configure Multer to store files in memory
 const upload = multer({
@@ -49,10 +57,29 @@ app.get("/", (req, res) => {
 });
 
 // User Creation
-app.post('/create-account', upload.none(), (req, res) => {
+app.post('/create-account', upload.none(), async (req, res) => {
   // Access the form data from req.body
   console.log(req.body);
-  res.status(200).send('Form submitted successfully!');
+  try {
+    console.log("Domain:", process.env.REACT_APP_AUTH0_DOMAIN);
+    console.log("Client:", process.env.MACHINE_APP_AUTH0_CLIENT_SECRET);
+    const { firstName, lastName, email, password } = req.body;
+    // Create New User within Auth0
+    const user = await management.users.create({
+      connection: "Username-Password-Authentication",
+      email,
+      password,
+    });
+
+    res.status(201).json(user);
+  } catch (error) {
+    console.log("FULL ERROR:", error);
+    res.status(error.status || 500).json({
+      message: error.message,
+      error: error.body || null,
+    });
+  }
+  //res.status(200).send('Form submitted successfully!');
 });
 
 // return 10 most recently added experiences for the home page feed
