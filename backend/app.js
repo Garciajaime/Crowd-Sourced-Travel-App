@@ -39,6 +39,16 @@ app.get("/", (req, res) => {
   res.send("Welcome to root URL of Server");
 });
 
+// User Creation
+app.post('/create-account', (req, res) => {
+  const firstName = req.body.firstName; 
+  const lastName = req.body.lastName;
+  const password = req.body.password
+  const email = req.body.email;
+
+  res.status(200).send('Form submitted successfully!');
+});
+
 // return 10 most recently added experiences for the home page feed
 app.get("/experiences", async (req, res) => {
   try {

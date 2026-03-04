@@ -6,7 +6,7 @@ import {Connector} from '@google-cloud/cloud-sql-connector';
 
 const connector = new Connector();
 const clientOpts = await connector.getOptions({
-  instanceConnectionName: 'crowd-sourced-travel-app:us-central1:travel-app-instance',
+  instanceConnectionName: 'crowd-sourced-travel-app:us-central1:travel-app-instance-2',
   ipType: 'PUBLIC',
 });
 export const pool = await mysql.createPool({
