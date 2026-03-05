@@ -1,10 +1,12 @@
 // components/CreateAccountPage.jsx
 import React from "react";
 import FormInput from "./FormInput";
+import { useNavigate } from "react-router-dom";
 
 const createAccountURL = "http://localhost:3001/create-account"
 
 function CreateAccountPage() {
+  const navigate = useNavigate(); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,7 +27,7 @@ function CreateAccountPage() {
       console.error(error.message);
     }
 
-    //navigate('/login');
+    navigate('/');
   };
 
   return (
