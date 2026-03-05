@@ -28,11 +28,19 @@ function App() {
       <Routes>
         <Route path="/" element={<LoginPage />} />
         <Route path="/create-account" element={<CreateAccountPage />} />
-        <Route path="/add-experience" element={<AddExperiencePage />} />
+        <Route
+          path="/add-experience"
+          element={<AddExperiencePage refreshFeed={loadExperienceFeed} />}
+        />
         <Route path="/add-trip" element={<AddTripPage />} />
         <Route
           path="/experience"
-          element={<Experience experience={experience} refreshFeed={loadExperienceFeed} />}
+          element={
+            <Experience
+              experience={experience}
+              refreshFeed={loadExperienceFeed}
+            />
+          }
         />
         <Route
           path="/homepage"
@@ -40,10 +48,14 @@ function App() {
             <Homepage experiences={experiences} setExperience={setExperience} />
           }
         />
-        < Route 
-          path="/edit-experience/" 
-          element={<EditExperiencePage experience={experience} refreshFeed={loadExperienceFeed}/>
-          } 
+        <Route
+          path="/edit-experience/"
+          element={
+            <EditExperiencePage
+              experience={experience}
+              refreshFeed={loadExperienceFeed}
+            />
+          }
         />
       </Routes>
     </Router>

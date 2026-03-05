@@ -72,7 +72,7 @@ app.get("/experiences", async (req, res) => {
         Trips t on t.id = e.trip_id
       INNER JOIN 
         Users u on u.id = t.user_id 
-      INNER JOIN
+      LEFT JOIN
         ratings r on r.experience_id = e.id
       ORDER BY
         -- so feed is in reverse chronological order
@@ -167,34 +167,60 @@ app.put("/experiences", async (req, res) => {
 });
 
 // submit a new rating
-app.post("/rate-experience/:experience_id/:user_id/:rating", async (req, res) => {
-  console.log('get rating')
-  try {
-    const {experience_id, user_id, rating} = req.params
-    // if the user has already rated this, update the rating
-    const [result] = await pool.query(
-      `UPDATE 
+app.post(
+  "/rate-experience/:experience_id/:user_id/:rating",
+  async (req, res) => {
+    try {
+      const { experience_id, user_id, rating } = req.params;
+      // if the user has already rated this, update the rating
+      const [result] = await pool.query(
+        `UPDATE 
         ExperienceRatings 
        SET 
         rating = ? 
        WHERE 
         user_id = ? AND 
         experience_id = ?`,
-      [rating, user_id, experience_id]
-    );
-    // If no rows were updated, add the new rating
-    if (result.affectedRows === 0) {
-      await pool.query(
-        "INSERT INTO ExperienceRatings VALUES (?, ?, ?)",
-        [user_id, experience_id, rating]
+        [rating, user_id, experience_id],
       );
+      // If no rows were updated, add the new rating
+      if (result.affectedRows === 0) {
+        await pool.query("INSERT INTO ExperienceRatings VALUES (?, ?, ?)", [
+          user_id,
+          experience_id,
+          rating,
+        ]);
+      }
+      res.status(200).json({ succes: true });
+    } catch (err) {
+      console.log(err);
+      res.status(500).json({ error: err.message });
     }
-    res.status(200).json({succes: true});
+  },
+);
+
+// create an experience
+app.post("/create-experience/", async (req, res) => {
+  try {
+    const body = req.body;
+    const [result] = await pool.query(
+      `INSERT INTO Experiences (title, create_datetime, description, lat, lon, trip_id)
+       VALUES (?, ?, ?, ?, ?, (SELECT id FROM Trips WHERE name = ?))`,
+      [
+        body.title,
+        body.datetime,
+        body.description,
+        body.lat,
+        body.lon,
+        body.tripName,
+      ],
+    );
+    res.status(200).json({ id: result.insertId });
   } catch (err) {
     console.log(err);
     res.status(500).json({ error: err.message });
   }
-})
+});
 
 app.listen(PORT, (error) => {
   if (!error)
