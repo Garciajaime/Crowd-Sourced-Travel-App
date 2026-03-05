@@ -72,7 +72,7 @@ app.post('/create-account', upload.none(), async (req, res) => {
       email,
       password,
     });
-    res.status(201).json(user);
+    //res.status(201).json(user);
     // Create New User within MySQL DB
     const newUserSub = user.user_id; 
     const [rows] = await pool.query(
@@ -88,6 +88,7 @@ app.post('/create-account', upload.none(), async (req, res) => {
     });
   }
   res.status(200).send('Form submitted successfully!');
+  console.log("No errors for user creation!!!");
 });
 
 // return 10 most recently added experiences for the home page feed
