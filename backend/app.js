@@ -11,6 +11,10 @@
 // Date: 02/17/2026
 // Code from: https://sidorares.github.io/node-mysql2/docs#using-connection-pools
 
+// Creating user within Auth0
+// Date: 03/04/26
+// Based on: https://chatgpt.com/share/69a8b608-82a4-800f-84cd-573fc2843d04
+
 import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
@@ -61,8 +65,6 @@ app.post('/create-account', upload.none(), async (req, res) => {
   // Access the form data from req.body
   console.log(req.body);
   try {
-    console.log("Domain:", process.env.REACT_APP_AUTH0_DOMAIN);
-    console.log("Client:", process.env.MACHINE_APP_AUTH0_CLIENT_SECRET);
     const { firstName, lastName, email, password } = req.body;
     // Create New User within Auth0
     const user = await management.users.create({
@@ -70,8 +72,14 @@ app.post('/create-account', upload.none(), async (req, res) => {
       email,
       password,
     });
-
     res.status(201).json(user);
+    // Create New User within MySQL DB
+    const newUserSub = user.user_id; 
+    const [rows] = await pool.query(
+      `INSERT INTO Users (first_name, last_name, user_name)
+       VALUES (?, ?, ?)`,
+      [firstName, lastName, newUserSub]
+    );
   } catch (error) {
     console.log("FULL ERROR:", error);
     res.status(error.status || 500).json({
@@ -79,7 +87,7 @@ app.post('/create-account', upload.none(), async (req, res) => {
       error: error.body || null,
     });
   }
-  //res.status(200).send('Form submitted successfully!');
+  res.status(200).send('Form submitted successfully!');
 });
 
 // return 10 most recently added experiences for the home page feed
