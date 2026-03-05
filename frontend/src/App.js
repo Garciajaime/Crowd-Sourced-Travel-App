@@ -13,12 +13,10 @@ import ".//App.css";
 import Experience from "./components/Experience";
 import Homepage from "./components/Homepage";
 import EditExperiencePage from "./components/EditExperiencePage";
-import { useAuth0 } from '@auth0/auth0-react';
 import ProtectedRoute from "./components/ProtectedRoute";
 
 
 function App() {
-  const { isAuthenticated, isLoading, error } = useAuth0();
   const [experiences, setExperienceFeed] = useState([]);
   const [experience, setExperience] = useState();
 
