@@ -18,9 +18,11 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 
 function App() {
-  const { isAuthenticated, isLoading, error } = useAuth0();
+  const { user } = useAuth0();
   const [experiences, setExperienceFeed] = useState([]);
   const [experience, setExperience] = useState();
+
+  console.log('App.js: User: ', user);
 
   const loadExperienceFeed = async () => {
     const response = await fetch("http://localhost:3001/experiences");
