@@ -75,7 +75,7 @@ function App() {
           element={
             <ProtectedRoute>
             <Homepage experiences={experiences} setExperience={setExperience}/>
-
+            </ProtectedRoute>  
           }
         />
         <Route 
