@@ -11,12 +11,11 @@
 // Date: 02/25/26
 // Based on: https://developer.mozilla.org/en-US/docs/Web/API/FormData/append
 
-
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
-const imageUploadURL = 'http://localhost:3001/upload'
+const imageUploadURL = "http://localhost:3001/upload";
 
 function AddExperiencePage({ refreshFeed }) {
   const navigate = useNavigate();
@@ -31,10 +30,10 @@ function AddExperiencePage({ refreshFeed }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Create Form Data to extract form elements
     const formData = new FormData(e.target);
-    const imageFile = formData.get('filetoupload');
+    const imageFile = formData.get("filetoupload");
 
     // Send the image to be uploaded to Google Cloud Storage
     const imageForm = new FormData();
@@ -49,7 +48,10 @@ function AddExperiencePage({ refreshFeed }) {
       }
       const resultImg = await responseImg.json();
       console.log(resultImg);
-    
+    } catch (error) {
+      console.log(error);
+    }
+
     const response = await fetch("http://localhost:3001/create-experience", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -82,7 +84,6 @@ function AddExperiencePage({ refreshFeed }) {
       <div className="add-experience-box">
         <h1>Add New Experience</h1>
         <form onSubmit={handleSubmit}>
-
           <label>Trip</label>
           <input type="text" onChange={(e) => setTripName(e.target.value)} />
           <label>Title</label>
@@ -109,7 +110,7 @@ function AddExperiencePage({ refreshFeed }) {
             onChange={(e) => setLon(e.target.value)}
           />
           <label>Attach Image</label>
-          <input type="file" name="filetoupload"/>
+          <input type="file" name="filetoupload" />
           <label>Rating (1–5)</label>
 
           <input
@@ -126,4 +127,3 @@ function AddExperiencePage({ refreshFeed }) {
 }
 
 export default AddExperiencePage;
-
