@@ -19,9 +19,6 @@
 // Date: 03/04/26
 // Based on: https://chatgpt.com/share/69a8b608-82a4-800f-84cd-573fc2843d04
 
-// Get and send Image URL from Google Cloud Storage
-// Date: 03/06/26
-// Based on: https://share.google/aimode/FxmYNcHYo4O4Gpv2j
 
 import { pool } from "./connector.js";
 import express from "express";
@@ -320,16 +317,18 @@ app.post("/create-experience/", async (req, res) => {
   try {
     const body = req.body;
     const [result] = await pool.query(
-      `INSERT INTO Experiences (title, create_datetime, description, lat, lon, trip_id)
-       VALUES (?, ?, ?, ?, ?, (SELECT id FROM Trips WHERE name = ?))`,
+      `INSERT INTO Experiences
+      (title, create_datetime, description, lat, lon, image, trip_id)
+      VALUES (?, ?, ?, ?, ?, ?, (SELECT id FROM Trips WHERE name = ?))`,
       [
         body.title,
         body.datetime,
         body.description,
         body.lat,
         body.lon,
+        body.fileName,
         body.tripName,
-      ],
+      ]
     );
     res.status(200).json({ id: result.insertId });
   } catch (err) {

@@ -45,7 +45,7 @@ function Experience({ experience, refreshFeed, user }) {
         <h1>{experience.title}</h1>
         <p>{experience.created_by}</p>
         <img
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg/960px-Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"
+          src={"https://storage.googleapis.com/crowd-sourced-travel-images/${experience.image}"}
           alt="placeholder"
           height="300px"
         ></img>
