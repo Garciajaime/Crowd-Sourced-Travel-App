@@ -19,6 +19,10 @@
 // Date: 03/04/26
 // Based on: https://chatgpt.com/share/69a8b608-82a4-800f-84cd-573fc2843d04
 
+// Get and send Image URL from Google Cloud Storage
+// Date: 03/06/26
+// Based on: https://share.google/aimode/FxmYNcHYo4O4Gpv2j
+
 import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
@@ -354,6 +358,31 @@ app.get("/get-user-id/:sub", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// Get Experience Image from Google Storage
+app.get("/get-experience-image/:experienceid", async (req, res) => {
+  const { experienceid } = req.params;
+  try{
+    const [rows] = await pool.query(
+      `
+      SELECT 
+        image
+      FROM
+        Experiences
+      WHERE 
+        id = ?
+      `,
+      [experienceid],
+    );
+    const imageName = rows[0].image;
+    const publicUrl = `https://storage.googleapis.com/crowd-sourced-travel-images/${imageName}`;
+    res.status(200).json({ url: publicUrl });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
 
 app.listen(PORT, (error) => {
   if (!error)
