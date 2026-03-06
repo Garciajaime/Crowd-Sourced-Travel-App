@@ -34,6 +34,7 @@ function AddExperiencePage({ refreshFeed, user }) {
     // Create Form Data to extract form elements
     const formData = new FormData(e.target);
     const imageFile = formData.get("filetoupload");
+    const fileName = imageFile.name;
 
     // Send the image to be uploaded to Google Cloud Storage
     const imageForm = new FormData();
@@ -63,6 +64,7 @@ function AddExperiencePage({ refreshFeed, user }) {
         lat,
         lon,
         rating,
+        fileName,
       }),
     });
     if (!response.ok) throw new Error("Update Failed");
