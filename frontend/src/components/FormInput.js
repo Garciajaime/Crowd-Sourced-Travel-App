@@ -1,10 +1,16 @@
 import React from "react";
 
-function FormInput({ label, type = "text", placeholder }) {
+function FormInput({ label, value, onChange, type = "text", placeholder, inputName }) {
   return (
     <>
       <label>{label}</label>
-      <input type={type} placeholder={placeholder} />
+      <input
+        name={inputName}
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder} 
+        />
     </>
   );
 }
