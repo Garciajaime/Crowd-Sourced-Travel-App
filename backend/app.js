@@ -11,26 +11,20 @@
 // Date: 02/17/2026
 // Code from: https://sidorares.github.io/node-mysql2/docs#using-connection-pools
 
-<<<<<<< image-upload-frontend
 // Uploading File to Google Cloud Storage
 // Date: 02/21/26
 // Code based on: https://share.google/aimode/hF5SZeyQEP1idnFNG
-=======
+
 // Creating user within Auth0
 // Date: 03/04/26
 // Based on: https://chatgpt.com/share/69a8b608-82a4-800f-84cd-573fc2843d04
->>>>>>> main
 
 import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
-<<<<<<< image-upload-frontend
 import { Storage } from '@google-cloud/storage';
 import multer from 'multer';
-=======
-import multer from 'multer';
 import { ManagementClient } from "auth0";
->>>>>>> main
 
 const app = express();
 const PORT = 3001;
@@ -43,14 +37,6 @@ const management = new ManagementClient({
   domain: process.env.REACT_APP_AUTH0_DOMAIN,
   clientId: process.env.MACHINE_APP_AUTH0_CLIENT_ID,
   clientSecret: process.env.MACHINE_APP_AUTH0_CLIENT_SECRET,
-});
-
-// Configure Multer to store files in memory
-const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: {
-    fileSize: 5 * 1024 * 1024, // Optional: limit file size to 5MB
-  },
 });
 
 // Creates a Google Cloud Storage client
@@ -152,7 +138,6 @@ app.get("/experiences", async (req, res) => {
   }
 });
 
-<<<<<<< image-upload-frontend
 // Upload file to Google Cloud Storage 
 app.post('/upload', upload.single('filetoupload'), (req, res, next) => {
   if (!req.file) {
@@ -200,7 +185,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-=======
 // Search experiences by keyword or location
 app.get("/experiences/search", async (req, res) => {
   try {
@@ -267,8 +251,6 @@ app.put("/experiences", async (req, res) => {
   }
 );
 
-
->>>>>>> main
 app.listen(PORT, (error) => {
   if (!error)
     console.log(
