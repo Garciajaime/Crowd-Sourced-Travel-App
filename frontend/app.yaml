@@ -1,0 +1,9 @@
+runtime: nodejs20
+
+instance_class: F1
+
+env_variables:
+  REACT_APP_AUTH0_DOMAIN: dev-7gdmv21rr0xmh0n6.us.auth0.com
+  REACT_APP_AUTH0_CLIENT_ID: wcMY2OXZMlS0ch1PCS92BNe7Wn5o2hCT
+
+service: frontend

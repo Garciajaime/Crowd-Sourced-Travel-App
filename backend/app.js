@@ -28,7 +28,7 @@ import multer from "multer";
 import { ManagementClient } from "auth0";
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT || 8080; // needed for app engine 
 
 app.use(cors());
 app.use(express.json());
