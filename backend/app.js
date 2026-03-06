@@ -19,7 +19,6 @@
 // Date: 03/04/26
 // Based on: https://chatgpt.com/share/69a8b608-82a4-800f-84cd-573fc2843d04
 
-
 import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
@@ -328,7 +327,7 @@ app.post("/create-experience/", async (req, res) => {
         body.lon,
         body.fileName,
         body.tripName,
-      ]
+      ],
     );
     res.status(200).json({ id: result.insertId });
   } catch (err) {
@@ -352,6 +351,51 @@ app.get("/get-user-id/:sub", async (req, res) => {
       [sub],
     );
     res.status(200).json(rows[0].id);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post("/add-trip", async (req, res) => {
+  const { tripName, startDate, endDate, userName } = req.body;
+  try {
+    const [rows] = await pool.query(
+      `
+      INSERT INTO Trips(name, date_from, date_to, user_id)
+      VALUES(?, ?, ?,
+      (SELECT id FROM Users WHERE user_name = ?))
+      `,
+      [tripName, startDate, endDate, userName],
+    );
+    res.status(200).json({ success: true });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/my-trips/:sub", async (req, res) => {
+  const { sub } = req.params;
+  try {
+    const [rows] = await pool.query(
+      `
+      SELECT
+          t.name,
+          DATE_FORMAT(t.date_from, '%Y-%m-%d') as date_from,
+          DATE_FORMAT(t.date_to, '%Y-%m-%d') as date_to,
+          u.first_name,
+          u.last_name
+      FROM
+          Trips t
+      INNER JOIN
+          Users u on u.id = t.user_id
+      WHERE
+          t.user_id = (SELECT id FROM Users WHERE user_name = ?)
+      `,
+      [sub],
+    );
+    res.status(200).json(rows);
   } catch (err) {
     console.log(err);
     res.status(500).json({ error: err.message });

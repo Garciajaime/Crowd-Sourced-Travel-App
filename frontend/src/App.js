@@ -15,7 +15,7 @@ import Homepage from "./components/Homepage";
 import EditExperiencePage from "./components/EditExperiencePage";
 import { useAuth0 } from '@auth0/auth0-react';
 import ProtectedRoute from "./components/ProtectedRoute";
-
+import MyTrips from "./components/MyTrips.js"
 
 function App() {
   const { user } = useAuth0();
@@ -53,7 +53,7 @@ function App() {
           path="/add-trip" 
           element={
             <ProtectedRoute>
-            <AddTripPage />
+            <AddTripPage user={user} refreshFeed={loadExperienceFeed}/>
             </ProtectedRoute>
           } 
         />
@@ -82,6 +82,14 @@ function App() {
           element={
             <ProtectedRoute>
             <EditExperiencePage experience={experience} refreshFeed={loadExperienceFeed}/>
+            </ProtectedRoute>  
+          } 
+        />
+        <Route 
+          path="/my-trips/" 
+          element={
+            <ProtectedRoute>
+            <MyTrips user={user}/>
             </ProtectedRoute>  
           } 
         />
