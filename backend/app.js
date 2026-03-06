@@ -11,15 +11,26 @@
 // Date: 02/17/2026
 // Code from: https://sidorares.github.io/node-mysql2/docs#using-connection-pools
 
+<<<<<<< image-upload-frontend
+// Uploading File to Google Cloud Storage
+// Date: 02/21/26
+// Code based on: https://share.google/aimode/hF5SZeyQEP1idnFNG
+=======
 // Creating user within Auth0
 // Date: 03/04/26
 // Based on: https://chatgpt.com/share/69a8b608-82a4-800f-84cd-573fc2843d04
+>>>>>>> main
 
 import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
+<<<<<<< image-upload-frontend
+import { Storage } from '@google-cloud/storage';
+import multer from 'multer';
+=======
 import multer from 'multer';
 import { ManagementClient } from "auth0";
+>>>>>>> main
 
 const app = express();
 const PORT = 3001;
@@ -41,6 +52,23 @@ const upload = multer({
     fileSize: 5 * 1024 * 1024, // Optional: limit file size to 5MB
   },
 });
+
+// Creates a Google Cloud Storage client
+const storage = new Storage({
+  projectId: 'crowd-sourced-travel-app'
+});
+
+const bucketName = 'crowd-sourced-travel-images'; 
+const bucket = storage.bucket(bucketName);
+
+// Configure Multer to store files in memory
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024, // Optional: limit file size to 5MB
+  },
+});
+
 
 // Database Connection Test
 app.get("/test-db", async (req, res) => {
@@ -124,6 +152,55 @@ app.get("/experiences", async (req, res) => {
   }
 });
 
+<<<<<<< image-upload-frontend
+// Upload file to Google Cloud Storage 
+app.post('/upload', upload.single('filetoupload'), (req, res, next) => {
+  if (!req.file) {
+    res.status(400).send('No file uploaded.');
+    return;
+  }
+
+  // Create a new blob (file) in the bucket
+  const blob = bucket.file(req.file.originalname);
+  
+  // Create a write stream to the bucket file
+  const blobStream = blob.createWriteStream({
+    metadata: {
+      contentType: req.file.mimetype,
+    }
+  });
+
+  blobStream.on('error', (err) => {
+    next(err);
+  });
+
+  blobStream.on('finish', async () => {
+    // The file is uploaded to GCS
+    // Make the image public if you want to access it directly via URL
+    
+    // Construct the public URL
+    const publicUrl = `https://storage.googleapis.com/crowd-sourced-travel-images/${blob.name}`;
+    const successObj = {
+                  success: true,
+                  url: publicUrl
+    }
+    res.status(200).json(successObj);
+  });
+
+  // Pipe the file buffer from memory to the GCS write stream
+  blobStream.end(req.file.buffer);
+});
+
+// Handles errors 
+app.use((err, req, res, next) => {
+  console.error("FULL ERROR:", err);
+  res.status(500).json({
+    message: err.message,
+    error: err
+  });
+});
+
+=======
 // Search experiences by keyword or location
 app.get("/experiences/search", async (req, res) => {
   try {
@@ -191,6 +268,7 @@ app.put("/experiences", async (req, res) => {
 );
 
 
+>>>>>>> main
 app.listen(PORT, (error) => {
   if (!error)
     console.log(
