@@ -358,31 +358,6 @@ app.get("/get-user-id/:sub", async (req, res) => {
   }
 });
 
-// Get Experience Image from Google Storage
-app.get("/get-experience-image/:experienceid", async (req, res) => {
-  const { experienceid } = req.params;
-  try{
-    const [rows] = await pool.query(
-      `
-      SELECT 
-        image
-      FROM
-        Experiences
-      WHERE 
-        id = ?
-      `,
-      [experienceid],
-    );
-    const imageName = rows[0].image;
-    const publicUrl = `https://storage.googleapis.com/crowd-sourced-travel-images/${imageName}`;
-    res.status(200).json({ url: publicUrl });
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ error: err.message });
-  }
-});
-
-
 app.listen(PORT, (error) => {
   if (!error)
     console.log(
