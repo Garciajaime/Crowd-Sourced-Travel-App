@@ -22,8 +22,6 @@ function App() {
   const [experiences, setExperienceFeed] = useState([]);
   const [experience, setExperience] = useState();
 
-  console.log('App.js: User: ', user);
-
   const loadExperienceFeed = async () => {
     const response = await fetch("http://localhost:3001/experiences");
     const data = await response.json();
@@ -47,7 +45,7 @@ function App() {
           path="/add-experience"
           element={
             <ProtectedRoute>
-            <AddExperiencePage refreshFeed={loadExperienceFeed} />
+            <AddExperiencePage refreshFeed={loadExperienceFeed} user={user}/>
             </ProtectedRoute>
           }
         />
@@ -66,6 +64,7 @@ function App() {
             <Experience
               experience={experience}
               refreshFeed={loadExperienceFeed} 
+              user={user}
             />
             </ProtectedRoute>
           }

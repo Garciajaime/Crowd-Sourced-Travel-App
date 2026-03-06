@@ -17,7 +17,7 @@ import { useState } from "react";
 
 const imageUploadURL = "http://localhost:3001/upload";
 
-function AddExperiencePage({ refreshFeed }) {
+function AddExperiencePage({ refreshFeed, user }) {
   const navigate = useNavigate();
 
   const [tripName, setTripName] = useState("");
@@ -66,13 +66,17 @@ function AddExperiencePage({ refreshFeed }) {
       }),
     });
     if (!response.ok) throw new Error("Update Failed");
-    // NOTE: need to update this once user authentication is complete
-    const tempUserId = 4;
+
+    const responseUserId = await fetch(
+      `http://localhost:3001/get-user-id/${user.sub}`,
+    );
+    const userId = await responseUserId.json();
+
     // log the rating for the new experience
     const data = await response.json();
     const newExperienceId = data.id;
     await fetch(
-      `http://localhost:3001/rate-experience/${newExperienceId}/${tempUserId}/${rating}/`,
+      `http://localhost:3001/rate-experience/${newExperienceId}/${userId}/${rating}/`,
       { method: "POST" },
     );
     await refreshFeed();

@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
-function Experience({ experience, refreshFeed }) {
+function Experience({ experience, refreshFeed, user }) {
   const [rating, setRating] = useState(3);
   const navigate = useNavigate();
 
@@ -15,10 +15,15 @@ function Experience({ experience, refreshFeed }) {
   }
 
   async function handleRateClick() {
-    // NOTE: need to update this once user authentication is complete
-    const tempUserId = 4
-    await fetch(`http://localhost:3001/rate-experience/${experience.id}/${tempUserId}/${rating}/`, {method: 'POST'})
-    await refreshFeed()
+    const response = await fetch(
+      `http://localhost:3001/get-user-id/${user.sub}`,
+    );
+    const userId = await response.json();
+    await fetch(
+      `http://localhost:3001/rate-experience/${experience.id}/${userId}/${rating}/`,
+      { method: "POST" },
+    );
+    await refreshFeed();
     navigate("/homepage");
   }
 
@@ -72,7 +77,7 @@ function Experience({ experience, refreshFeed }) {
             step="1"
             value={rating}
             onChange={(e) => setRating(e.target.value)}
-              />
+          />
         </div>
       </div>
     </>
