@@ -24,6 +24,15 @@ WHERE
 ;
 
 -- read all experiences (for the home page feed)
+WITH ratings as (
+	SELECT 
+		experience_id,
+		AVG(rating) as avg_rating
+	FROM 
+		ExperienceRatings
+	GROUP BY
+		experience_id
+)
 SELECT 
 	e.title,
 	e.description,
@@ -32,17 +41,19 @@ SELECT
 	t.name as trip_name,
 	CONCAT(u.first_name, " ", u.last_name) as created_by,
 	u.user_name,
-  DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
+    DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date,
+    r.avg_rating
 FROM
 	Experiences e
 INNER JOIN 
 	Trips t on t.id = e.trip_id
 INNER JOIN 
 	Users u on u.id = t.user_id 
+INNER JOIN 
+	ratings r on r.experience_id = e.id
 ORDER BY
 	-- so feed is in reverse chronological order
 	e.create_datetime DESC
-;
 
 -- update an experience
 -- users can change title, description, location, and image

@@ -22,8 +22,8 @@
 import { pool } from "./connector.js";
 import express from "express";
 import cors from "cors";
-import { Storage } from '@google-cloud/storage';
-import multer from 'multer';
+import { Storage } from "@google-cloud/storage";
+import multer from "multer";
 import { ManagementClient } from "auth0";
 
 const app = express();
@@ -41,10 +41,10 @@ const management = new ManagementClient({
 
 // Creates a Google Cloud Storage client
 const storage = new Storage({
-  projectId: 'crowd-sourced-travel-app'
+  projectId: "crowd-sourced-travel-app",
 });
 
-const bucketName = 'crowd-sourced-travel-images'; 
+const bucketName = "crowd-sourced-travel-images";
 const bucket = storage.bucket(bucketName);
 
 // Configure Multer to store files in memory
@@ -54,7 +54,6 @@ const upload = multer({
     fileSize: 5 * 1024 * 1024, // Optional: limit file size to 5MB
   },
 });
-
 
 // Database Connection Test
 app.get("/test-db", async (req, res) => {
@@ -75,7 +74,7 @@ app.get("/", (req, res) => {
 });
 
 // User Creation
-app.post('/create-account', upload.none(), async (req, res) => {
+app.post("/create-account", upload.none(), async (req, res) => {
   // Access the form data from req.body
   console.log(req.body);
   try {
@@ -88,11 +87,11 @@ app.post('/create-account', upload.none(), async (req, res) => {
     });
     //res.status(201).json(user);
     // Create New User within MySQL DB
-    const newUserSub = user.user_id; 
+    const newUserSub = user.user_id;
     const [rows] = await pool.query(
       `INSERT INTO Users (first_name, last_name, user_name)
        VALUES (?, ?, ?)`,
-      [firstName, lastName, newUserSub]
+      [firstName, lastName, newUserSub],
     );
   } catch (error) {
     console.log("FULL ERROR:", error);
@@ -101,7 +100,7 @@ app.post('/create-account', upload.none(), async (req, res) => {
       error: error.body || null,
     });
   }
-  res.status(200).send('Form submitted successfully!');
+  res.status(200).send("Form submitted successfully!");
   console.log("No errors for user creation!!!");
 });
 
@@ -110,6 +109,16 @@ app.get("/experiences", async (req, res) => {
   try {
     const [rows, fields] = await pool.query(
       `
+      WITH ratings as (
+        SELECT 
+          experience_id,
+          ROUND(AVG(rating), 1) as avg_rating,
+          COUNT(*) as num_ratings
+        FROM
+          ExperienceRatings
+        GROUP BY
+          experience_id
+      )
       SELECT 
         e.title,
         e.description,
@@ -118,13 +127,18 @@ app.get("/experiences", async (req, res) => {
         t.name as trip_name,
         CONCAT(u.first_name, " ", u.last_name) as created_by,
         u.user_name,
-        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
+        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date,
+        r.avg_rating,
+        r.num_ratings,
+        e.id
       FROM
         Experiences e
       INNER JOIN 
         Trips t on t.id = e.trip_id
       INNER JOIN 
         Users u on u.id = t.user_id 
+      LEFT JOIN
+        ratings r on r.experience_id = e.id
       ORDER BY
         -- so feed is in reverse chronological order
         e.create_datetime DESC
@@ -138,37 +152,37 @@ app.get("/experiences", async (req, res) => {
   }
 });
 
-// Upload file to Google Cloud Storage 
-app.post('/upload', upload.single('filetoupload'), (req, res, next) => {
+// Upload file to Google Cloud Storage
+app.post("/upload", upload.single("filetoupload"), (req, res, next) => {
   if (!req.file) {
-    res.status(400).send('No file uploaded.');
+    res.status(400).send("No file uploaded.");
     return;
   }
 
   // Create a new blob (file) in the bucket
   const blob = bucket.file(req.file.originalname);
-  
+
   // Create a write stream to the bucket file
   const blobStream = blob.createWriteStream({
     metadata: {
       contentType: req.file.mimetype,
-    }
+    },
   });
 
-  blobStream.on('error', (err) => {
+  blobStream.on("error", (err) => {
     next(err);
   });
 
-  blobStream.on('finish', async () => {
+  blobStream.on("finish", async () => {
     // The file is uploaded to GCS
     // Make the image public if you want to access it directly via URL
-    
+
     // Construct the public URL
     const publicUrl = `https://storage.googleapis.com/crowd-sourced-travel-images/${blob.name}`;
     const successObj = {
-                  success: true,
-                  url: publicUrl
-    }
+      success: true,
+      url: publicUrl,
+    };
     res.status(200).json(successObj);
   });
 
@@ -176,12 +190,12 @@ app.post('/upload', upload.single('filetoupload'), (req, res, next) => {
   blobStream.end(req.file.buffer);
 });
 
-// Handles errors 
+// Handles errors
 app.use((err, req, res, next) => {
   console.error("FULL ERROR:", err);
   res.status(500).json({
     message: err.message,
-    error: err
+    error: err,
   });
 });
 
@@ -193,6 +207,16 @@ app.get("/experiences/search", async (req, res) => {
 
     const [rows] = await pool.query(
       `
+      WITH ratings as (
+        SELECT 
+          experience_id,
+          ROUND(AVG(rating), 1) as avg_rating,
+          COUNT(*) as num_ratings
+        FROM
+          ExperienceRatings
+        GROUP BY
+          experience_id
+      )
       SELECT 
         e.title,
         e.description,
@@ -201,13 +225,18 @@ app.get("/experiences/search", async (req, res) => {
         t.name as trip_name,
         CONCAT(u.first_name, " ", u.last_name) as created_by,
         u.user_name,
-        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date
+        DATE_FORMAT(e.create_datetime, '%Y-%m-%d') as date,
+        r.avg_rating,
+        r.num_ratings,
+        e.id
       FROM
         Experiences e
       INNER JOIN 
         Trips t on t.id = e.trip_id
       INNER JOIN 
         Users u on u.id = t.user_id 
+      INNER JOIN
+        ratings r on r.experience_id = e.id
       WHERE
         e.title LIKE ? OR
         e.description LIKE ? OR
@@ -230,26 +259,101 @@ app.get("/experiences/search", async (req, res) => {
 app.put("/experiences", async (req, res) => {
   console.log(req.body);
   try {
-    const { originalTitle, title, description, lat, lon } = req.body; 
+    const { originalTitle, title, description, lat, lon } = req.body;
 
     const [rows] = await pool.query(
-
       `UPDATE Experiences
       SET title = ?,
 	    description = ?,
  	    lat = ?,
  	    lon = ?
       WHERE
-        title = ?`, 
-      [title, description, lat, lon, originalTitle]
+        title = ?`,
+      [title, description, lat, lon, originalTitle],
     );
 
     res.status(200).json(rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
-  }
+});
+
+// submit a new rating
+app.post(
+  "/rate-experience/:experience_id/:user_id/:rating",
+  async (req, res) => {
+    try {
+      const { experience_id, user_id, rating } = req.params;
+      // if the user has already rated this, update the rating
+      const [result] = await pool.query(
+        `UPDATE 
+        ExperienceRatings 
+       SET 
+        rating = ? 
+       WHERE 
+        user_id = ? AND 
+        experience_id = ?`,
+        [rating, user_id, experience_id],
+      );
+      // If no rows were updated, add the new rating
+      if (result.affectedRows === 0) {
+        await pool.query("INSERT INTO ExperienceRatings VALUES (?, ?, ?)", [
+          user_id,
+          experience_id,
+          rating,
+        ]);
+      }
+      res.status(200).json({ succes: true });
+    } catch (err) {
+      console.log(err);
+      res.status(500).json({ error: err.message });
+    }
+  },
 );
+
+// create an experience
+app.post("/create-experience/", async (req, res) => {
+  try {
+    const body = req.body;
+    const [result] = await pool.query(
+      `INSERT INTO Experiences (title, create_datetime, description, lat, lon, trip_id)
+       VALUES (?, ?, ?, ?, ?, (SELECT id FROM Trips WHERE name = ?))`,
+      [
+        body.title,
+        body.datetime,
+        body.description,
+        body.lat,
+        body.lon,
+        body.tripName,
+      ],
+    );
+    res.status(200).json({ id: result.insertId });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get("/get-user-id/:sub", async (req, res) => {
+  const { sub } = req.params;
+  try {
+    const [rows] = await pool.query(
+      `
+      SELECT 
+        id
+      FROM
+        Users
+      WHERE 
+        user_name = ?
+      `,
+      [sub],
+    );
+    res.status(200).json(rows[0].id);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: err.message });
+  }
+});
 
 app.listen(PORT, (error) => {
   if (!error)

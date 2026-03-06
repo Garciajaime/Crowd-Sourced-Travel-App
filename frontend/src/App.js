@@ -22,8 +22,6 @@ function App() {
   const [experiences, setExperienceFeed] = useState([]);
   const [experience, setExperience] = useState();
 
-  console.log('App.js: User: ', user);
-
   const loadExperienceFeed = async () => {
     const response = await fetch("http://localhost:3001/experiences");
     const data = await response.json();
@@ -43,38 +41,48 @@ function App() {
         <Route path="/create-account" element={<CreateAccountPage />} />
 
         {/* Protected Routes */}
-        <Route path="/add-experience" element={
-          <ProtectedRoute>
-          <AddExperiencePage />
-          </ProtectedRoute>
-        } 
-        />
-        <Route path="/add-trip" element={
-          <ProtectedRoute>
-            <AddTripPage />
-          </ProtectedRoute>
-          } 
-          />
-        <Route path="/experience" element={
-          <ProtectedRoute>
-            <Experience />
-          </ProtectedRoute>
-          } 
-          />
-        <Route path="/homepage"
+        <Route
+          path="/add-experience"
           element={
-          <ProtectedRoute>
-          <Homepage experiences={experiences} setExperience={setExperience}/>
-          </ProtectedRoute> 
-        }
+            <ProtectedRoute>
+            <AddExperiencePage refreshFeed={loadExperienceFeed} user={user}/>
+            </ProtectedRoute>
+          }
         />
-        < Route 
+        <Route 
+          path="/add-trip" 
+          element={
+            <ProtectedRoute>
+            <AddTripPage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route
+          path="/experience"
+          element={
+            <ProtectedRoute>            
+            <Experience
+              experience={experience}
+              refreshFeed={loadExperienceFeed} 
+              user={user}
+            />
+            </ProtectedRoute>
+          }
+        />
+        <Route 
+          path="/homepage"
+          element={
+            <ProtectedRoute>
+            <Homepage experiences={experiences} setExperience={setExperience}/>
+            </ProtectedRoute>  
+          }
+        />
+        <Route 
           path="/edit-experience/" 
           element={
-          <ProtectedRoute>
-          <EditExperiencePage experience={experience} refreshFeed={loadExperienceFeed}/>
-          </ProtectedRoute>  
-          
+            <ProtectedRoute>
+            <EditExperiencePage experience={experience} refreshFeed={loadExperienceFeed}/>
+            </ProtectedRoute>  
           } 
         />
       </Routes>

@@ -37,7 +37,11 @@ VALUES ((SELECT id FROM Users WHERE first_name = 'Phil'), (SELECT id FROM Experi
 ((SELECT id FROM Users WHERE first_name = 'Modio'), (SELECT id FROM Experiences WHERE title = 'Berlin Wall Memorial'), 5),
 ((SELECT id FROM Users WHERE first_name = 'Phil'), (SELECT id FROM Experiences WHERE title = 'Berlin Wall Memorial'), 4),
 ((SELECT id FROM Users WHERE first_name = 'Abraham'), (SELECT id FROM Experiences WHERE title = 'London Eye'), 2),
-((SELECT id FROM Users WHERE first_name = 'Modio'), (SELECT id FROM Experiences WHERE title = 'London Eye'), 4)
+((SELECT id FROM Users WHERE first_name = 'Modio'), (SELECT id FROM Experiences WHERE title = 'London Eye'), 4),
+((SELECT id FROM Users WHERE first_name = 'Phil'), (SELECT id FROM Experiences WHERE title = 'Eat a bageutte'), 5),
+((SELECT id FROM Users WHERE first_name = 'Modio'), (SELECT id FROM Experiences WHERE title = 'Westminster Palace'), 3),
+((SELECT id FROM Users WHERE first_name = 'Modio'), (SELECT id FROM Experiences WHERE title = 'Soho Square Gardens'), 1),
+((SELECT id FROM Users WHERE first_name = 'Abraham'), (SELECT id FROM Experiences WHERE title = 'Schönbrunn Palace'), 2)
 ;
 
 SET FOREIGN_KEY_CHECKS = 1;
