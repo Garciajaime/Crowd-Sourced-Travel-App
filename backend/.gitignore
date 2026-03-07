@@ -143,3 +143,5 @@ vite.config.ts.timestamp-*
 # Google Cloud Config Key
 key.json
 
+# yaml file
+app.yaml
