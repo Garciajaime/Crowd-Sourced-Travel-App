@@ -27,6 +27,15 @@ function Experience({ experience, refreshFeed, user }) {
     navigate("/homepage");
   }
 
+  async function handleDeleteClick() {
+    await fetch(
+      `http://localhost:3001/experiences/${experience.id}`,
+      { method: "DELETE" },
+    );
+    await refreshFeed();
+    navigate("/homepage");
+  }
+
   const formatRating = (num) => {
     if (num % 1 === 0) {
       return parseInt(num);
@@ -65,6 +74,7 @@ function Experience({ experience, refreshFeed, user }) {
           <button onClick={handleRateClick}>Rate</button>
           <button onClick={handleEditClick}>Edit</button>
           <button onClick={handleHomeClick}>Home</button>
+          <button onClick={handleDeleteClick}>Delete</button>
         </div>
         <div className="rating-range-container">
           <p>New rating: {rating}</p>
