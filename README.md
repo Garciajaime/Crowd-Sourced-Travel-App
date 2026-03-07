@@ -45,12 +45,18 @@ Runs on ```http://localhost:3000``` <br>
 3. Backend <br> 
 ```cd backend``` <br>
 ```npm install``` <br>
+Place the key.json service account in the \backend folder (do not commit this file - it is gitignored)
 
-Set environment variables: <br>
+Set environment variables by copying and pasting the following into your terminal: <br>
 
-```DB_USER=your_db_user``` <br>
+```DB_USER=travel-app-user``` <br>
 ```DB_PASSWORD=your_db_password``` <br>
-```DB_NAME=your_db_name``` <br>
+```DB_NAME=ravel-app-db``` <br>
+```export MACHINE_APP_AUTH0_CLIENT_ID=your_client_id``` <br> 
+```export MACHINE_APP_AUTH0_CLIENT_SECRET=your_client_secret``` <br>
+```export GOOGLE_APPLICATION_CREDENTIALS=./key.json``` <br> 
+Then start the server: <br> ````node app.js <br>
+Runs on http://localhost:3001 <br>
 
 Authenticate with Google Cloud: <br>
 
@@ -60,18 +66,20 @@ Then start the server: <br>
 
 ```node app.js``` <br>
 
-Runs on ```http://localhost:3001``` <br>
+Runs on ```http://localhost:3000``` <br>
 
 # Deployment <br>
 Environment variables for deployment are read from backend.yaml <br>
 
 ```
 env_variables: 
-DB_USER: travel-app-user 
-DB_PASSWORD: your_password 
-DB_NAME: travel-app-db
+  DB_USER: travel-app-user
+  DB_PASSWORD: your_password
+  DB_NAME: travel-app-db
+  REACT_APP_AUTH0_DOMAIN: your_auth0_domain
+  MACHINE_APP_AUTH0_CLIENT_ID: your_client_id
+  MACHINE_APP_AUTH0_CLIENT_SECRET: your_client_secret
 ```
-# API Endpoints <br>
 
 # API Endpoints <br>
 
