@@ -278,6 +278,22 @@ app.put("/experiences", async (req, res) => {
   }
 });
 
+// Delete an Experience
+app.delete("/experiences/:id", async (req, res) => {
+  const id = req.params.id;
+
+  try {
+    await pool.query(
+      `DELETE FROM Experiences WHERE id = ?`,
+      [id]
+    );
+
+    res.status(200).json({ message: "Experience deleted" });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // submit a new rating
 app.post(
   "/rate-experience/:experience_id/:user_id/:rating",
